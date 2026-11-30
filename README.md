@@ -1,214 +1,340 @@
-# mizhnami — простір довіри
+# 🪷 mizhnami — простір довіри
 
-Лендинг психологической поддержки и телесной осознанности (**mizhnami.space**).
+> **Психологічна підтримка та тілесна усвідомленість** · **Psychological Support & Somatic Awareness**  
+> 🌐 Production: **[mizhnami.space](https://mizhnami.space)**
+
+![Django](https://img.shields.io/badge/Django-6.1-1F351D?style=flat-square&logo=django&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12+-4A6741?style=flat-square&logo=python&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel%20Serverless-000000?style=flat-square&logo=vercel&logoColor=white)
+![WhiteNoise](https://img.shields.io/badge/Static-WhiteNoise-8FA987?style=flat-square)
+![Telegram](https://img.shields.io/badge/Notifications-Telegram%20Bot%20API-229ED9?style=flat-square&logo=telegram&logoColor=white)
+
+**Мова / Language:** [🇺🇦 Українська](#-українська-версія) · [🇬🇧 English](#-english-version)
 
 ---
 
-## Стек технологий
+## 🇺🇦 Українська версія
 
-- **Backend:** Django 6.1 (stateless — без базы данных, полностью готов к serverless-деплою на Vercel)
-- **Frontend:** Django Templates (HTML), CSS (скомпилированный Tailwind CSS + кастомный `modern.css` в стиле Liquid Glass), Vanilla JS
-- **Статика в продакшене:** `WhiteNoise` поверх директории `staticfiles/`
-- **Уведомления о заявках:** Telegram Bot API (синхронная прямая отправка с бэкенда)
-- **Хостинг и автодеплой:** Vercel (`@vercel/python` + `config/wsgi.py`)
+### ✨ Стек технологій
+
+- 🐍 **Backend:** Django 6.1 (повністю *stateless* — без бази даних, готовий до serverless-деплою на Vercel)
+- 🎨 **Frontend:** Django Templates (HTML), Tailwind CSS + кастомний `modern.css` (Liquid Glass, плавні анімації), Vanilla JS
+- 📦 **Статика у продакшені:** `WhiteNoise` поверх директорії `staticfiles/`
+- 📨 **Сповіщення про заявки:** Telegram Bot API (синхронна пряма доставка з бекенду)
+- 🚀 **Хостинг і автодеплой:** Vercel (`@vercel/python` + `config/wsgi.py`)
 
 ---
 
-## Как устроен и работает Django в этом проекте
+### 🏗️ Як влаштований і працює Django у цьому проєкті
 
-Проект намеренно сделан **без базы данных** (`DATABASES = {}` в `config/settings.py`). Это позволяет запускать его на serverless-функциях Vercel без внешнего сервера БД и миграций.
+Проєкт навмисно побудований **без бази даних** (`DATABASES = {}` у `config/settings.py`). Це дає змогу запускати сайт на serverless-функціях Vercel без зовнішньої БД та міграцій.
 
-### Структура проекта
+#### 📁 Структура проєкту
 
 ```text
 Sophia/
-├── config/                     # Конфигурация Django-проекта
-│   ├── settings.py             # Настройки, чтение .env, ALLOWED_HOSTS, CSRF, ссылки мессенджеров
-│   ├── urls.py                 # Корневой роутер — перенаправляет всё в main/urls.py
-│   └── wsgi.py                 # Точка входа для Vercel (оборачивает Django в WhiteNoise)
-├── main/                       # Основное приложение сайта
-│   ├── content.py              # Тексты и SVG-иконки (блоки «цілісність» и «теми розмов»)
-│   ├── views.py                # Контроллеры: index (GET /) и booking_create (POST /booking/)
-│   ├── forms.py                # Валидация формы записи + защита от спам-ботов (honeypot)
-│   ├── notifications.py        # Отправка заявок в Telegram Bot API
-│   ├── urls.py                 # Маршруты приложения (/ и /booking/)
-│   ├── tests.py                # Автотесты (15 тестов: страницы, форма, Telegram API, контент)
+├── config/                     # ⚙️ Конфігурація Django-проєкту
+│   ├── settings.py             # Налаштування, читання .env, ALLOWED_HOSTS, CSRF, посилання месенджерів
+│   ├── urls.py                 # Кореневий роутер — перенаправляє все у main/urls.py
+│   └── wsgi.py                 # Точка входу для Vercel (огортає Django у WhiteNoise)
+├── main/                       # 🌿 Основний застосунок сайту
+│   ├── content.py              # Тексти й SVG-іконки (блоки «цілісність» та «теми розмов»)
+│   ├── views.py                # Контролери: index (GET /) та booking_create (POST /booking/)
+│   ├── forms.py                # Валідація форми запису + захист від спам-ботів (honeypot)
+│   ├── notifications.py        # Відправка заявок у Telegram Bot API
+│   ├── urls.py                 # Маршрути застосунку (/ та /booking/)
+│   ├── tests.py                # Автотести (15 тестів: сторінка, форма, Telegram API, контент)
 │   ├── management/commands/
-│   │   └── test_telegram.py    # Команда проверки подключения Telegram-бота
+│   │   └── test_telegram.py    # Команда перевірки підключення Telegram-бота
 │   ├── templates/main/
-│   │   └── index.html          # Главный шаблон страницы + встроенный JS
-│   └── static/main/            # Исходные статические файлы (редактируем ТОЛЬКО здесь)
-│       ├── css/tailwind.css    # Скомпилированные утилиты Tailwind
-│       ├── css/modern.css      # Все кастомные стили, анимации и адаптивность
-│       ├── img/                # Постер и изображения
-│       └── video/              # Видео-анимация блока «мій шлях» (MP4 / WebM)
-├── staticfiles/                # Собранная статика (создаётся командой collectstatic для Vercel)
-├── vercel.json                 # Конфигурация маршрутизации Vercel → config/wsgi.py
-├── requirements.txt            # Python-зависимости
-├── .env.example                # Шаблон переменных окружения
-└── .env                        # Локальные секреты и ссылки (в git НЕ попадает)
+│   │   └── index.html          # Головний шаблон сторінки + вбудований JS
+│   └── static/main/            # 🎨 Вихідні статичні файли (редагуємо ЛИШЕ тут)
+│       ├── css/tailwind.css    # Скомпільовані утиліти Tailwind
+│       ├── css/modern.css      # Усі кастомні стилі, анімації та адаптивність
+│       ├── img/                # Постер та зображення
+│       └── video/              # Відео-анімація блоку «мій шлях» (MP4 / WebM)
+├── staticfiles/                # 📦 Зібрана статика (створюється командою collectstatic для Vercel)
+├── vercel.json                 # ☁️ Конфігурація маршрутизації Vercel → config/wsgi.py
+├── requirements.txt            # 📋 Python-залежності
+├── .env.example                # 📝 Шаблон змінних середовища
+└── .env                        # 🔐 Локальні секрети та посилання (у git НЕ потрапляє)
 ```
 
-### Жизненный цикл запросов
+#### 🔄 Життєвий цикл запитів
 
-1. **Открытие сайта (`GET /`):**
-   - `vercel.json` направляет любой запрос в `config/wsgi.py` (`app`).
-   - Если путь начинается с `/static/...`, `WhiteNoise` мгновенно отдаёт файл напрямую из папки `staticfiles/` (минуя Django).
-   - Для `/` запрос попадает в `main/views.py → index()`: Django берёт данные из `main/content.py` (`get_states()`, `get_topics()`) и ссылки `TELEGRAM_DIRECT_URL` / `WHATSAPP_DIRECT_URL` из `settings.py`, рендерит `main/templates/main/index.html` и возвращает HTML.
+1. **Відкриття сайту (`GET /`):**
+   - `vercel.json` спрямовує будь-який запит у `config/wsgi.py` (`app`).
+   - Якщо шлях починається з `/static/...`, `WhiteNoise` миттєво віддає файл напряму з папки `staticfiles/` (минаючи Django).
+   - Для `/` запит потрапляє в `main/views.py → index()`: Django бере тексти з `main/content.py` (`get_states()`, `get_topics()`) і посилання `TELEGRAM_DIRECT_URL` / `WHATSAPP_DIRECT_URL` із `settings.py`, рендерить `main/templates/main/index.html` та повертає HTML.
 
-2. **Отправка заявки (`POST /booking/`):**
-   - JS на странице валидирует поля, затем отправляет AJAX `POST` с `CSRF`-токеном в `main/views.py → booking_create()`.
-   - `BookingForm` (`main/forms.py`) проверяет поля `name`, `contact`, `topic` и скрытое поле-ловушку `website` (если его заполнил спам-бот — возвращается фейковый успех, в Telegram ничего не уходит).
-   - Если данные невалидны — возвращается JSON `400` с понятными текстами ошибок на украинском.
-   - Если всё верно — `main/notifications.py → notify_booking()` синхронно отправляет сообщение в Telegram Bot API и возвращает `200 {"ok": true}` (или `502`, если доставка не удалась).
+2. **Надсилання заявки (`POST /booking/`):**
+   - JS на сторінці перевіряє поля та надсилає AJAX `POST` із `CSRF`-токеном у `main/views.py → booking_create()`.
+   - `BookingForm` (`main/forms.py`) валідує `name`, `contact`, `topic` і приховане поле-пастку `website` (якщо його заповнив спам-бот — повертається фейковий успіх, у Telegram нічого не йде).
+   - Якщо є помилки — повертається JSON `400` із теплими повідомленнями українською.
+   - Якщо все коректно — `main/notifications.py → notify_booking()` синхронно надсилає повідомлення в Telegram Bot API і повертає `200 {"ok": true}` (або `502` у разі помилки доставки).
 
-### Как работает статика (`main/static/` vs `staticfiles/`)
+#### 📦 Як працює статика (`main/static/` vs `staticfiles/`)
 
-- **Локально (`DJANGO_DEBUG=1`):** Django dev-сервер сам отдаёт файлы напрямую из `main/static/`.
-- **На Vercel (`DJANGO_DEBUG=0`):** Django не раздаёт статику сам — этим занимается `WhiteNoise` в `config/wsgi.py`, который читает файлы **исключительно из папки `staticfiles/`**.
-- Поэтому после любых правок в `main/static/` (CSS, картинки, видео) **обязательно** выполнять `collectstatic`, чтобы скопировать изменения в `staticfiles/`, и коммитить обе папки.
-- Кроме того, браузеры агрессивно кэшируют CSS. Чтобы пользователи сразу получили новые стили, в `main/templates/main/index.html` у `modern.css` используется параметр версии `?v=...` — увеличивайте его число на `+1` после правок CSS.
+- 💻 **Локально (`DJANGO_DEBUG=1`):** dev-сервер Django віддає файли напряму з `main/static/`.
+- ☁️ **На Vercel (`DJANGO_DEBUG=0`):** Django не роздає статику сам — це робить `WhiteNoise` у `config/wsgi.py`, читаючи файли **виключно з папки `staticfiles/`**.
+- ⚠️ Тому після будь-яких правок у `main/static/` (CSS, зображення, відео) **обов’язково** запускайте `collectstatic` і комітьте обидві папки.
+- 🧹 Браузери кешують CSS. Щоб користувачі одразу отримали нові стилі, збільшуйте номер версії `?v=...` у `main/templates/main/index.html` після кожної правки `modern.css`.
 
 ---
 
-## Локальная разработка и запуск
+### 💻 Локальна розробка
 
-### Первичная настройка
+#### 1️⃣ Первинне налаштування
 
 ```bash
-# 1. Создать и активировать виртуальное окружение
+# Створити й активувати віртуальне середовище
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 2. Установить зависимости
+# Встановити залежності
 pip install -r requirements.txt
 
-# 3. Создать файл .env из шаблона
+# Створити .env із шаблону
 cp .env.example .env
 ```
 
-Откройте `.env` и заполните переменные:
+Заповніть `.env`:
 ```env
 DJANGO_DEBUG=1
-DJANGO_SECRET_KEY=любая-длинная-случайная-строка
+DJANGO_SECRET_KEY=будь-який-довгий-випадковий-ключ
 TELEGRAM_BOT_TOKEN=123456:ABC...
 TELEGRAM_CHAT_ID=123456789
-TELEGRAM_DIRECT_URL=https://t.me/ваш_ник
+TELEGRAM_DIRECT_URL=https://t.me/ваш_нік
 WHATSAPP_DIRECT_URL=https://wa.me/380XXXXXXXXX
 ```
 
-> **Важно:** `config/settings.py` читает `.env` один раз при старте процесса. Если вы изменили `.env`, **перезапустите** `runserver`.
+> 💡 **Зверніть увагу:** `config/settings.py` зчитує `.env` один раз під час старту сервера. Після редагування `.env` **перезапустіть** `runserver`.
 
-### Повседневные команды
+#### 2️⃣ Щоденні команди
 
 ```bash
-# Запустить локальный сервер (DJANGO_DEBUG=1 нужен, если в .env стоит DJANGO_DEBUG=0)
+# ▶️ Запустити локальний сервер (DJANGO_DEBUG=1 перекриває DEBUG=0 із .env)
 DJANGO_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8001
 
-# Прогнать все автотесты (должно быть: Ran 15 tests ... OK)
+# ✅ Прогнати автотести (має бути: Ran 15 tests ... OK)
 .venv/bin/python manage.py test
 
-# Проверить, что Telegram-бот настроен и может слать сообщения
+# 📨 Перевірити підключення Telegram-бота
 .venv/bin/python manage.py test_telegram
 
-# Пересобрать статику в staticfiles/ (после правок CSS / картинок / видео)
+# 📦 Оновити staticfiles/ після правок у main/static/
 .venv/bin/python manage.py collectstatic --noinput
 ```
 
-### Где что редактировать
+#### ✏️ Де що редагувати
 
-- **Тексты карточек, состояний и SVG-иконки:** `main/content.py`
-- **Разметка, тексты секций, JS-анимации и форма:** `main/templates/main/index.html`
-- **Стили, цвета, адаптивность, анимации:** `main/static/main/css/modern.css`
-- **Сообщения валидации формы:** `main/forms.py` и JS-функция `validateClientForm()` в `main/templates/main/index.html`
-- **Tailwind CSS** (только если добавлены новые Tailwind-классы, которых ещё нет в `tailwind.css`):
-  ```bash
-  npx tailwindcss@3 -c tailwind.config.js -i tailwind/input.css -o main/static/main/css/tailwind.css --minify
-  .venv/bin/python manage.py collectstatic --noinput
-  ```
+| Що змінюємо | Файл |
+| :--- | :--- |
+| 📝 Тексти станів, тем розмов та SVG-іконки | `main/content.py` |
+| 🧩 Розмітка, секції, JS-анімації, форма | `main/templates/main/index.html` |
+| 🎨 Стилі, кольори, адаптивність, ефекти | `main/static/main/css/modern.css` |
+| 🛡️ Валідація форми та тексти помилок | `main/forms.py` + `validateClientForm()` в `index.html` |
+
+*(Якщо додали нові утиліти Tailwind, яких ще немає в `tailwind.css` — перезберіть їх через `npx tailwindcss@3 -c tailwind.config.js -i tailwind/input.css -o main/static/main/css/tailwind.css --minify` і виконайте `collectstatic`.)*
 
 ---
 
-## Подробная инструкция по деплою (GitHub → Vercel)
+### 🚀 Покрокова інструкція з деплою (GitHub → Vercel)
 
-Проект подключён к Vercel через GitHub: **каждый `git push` в ветку `main` автоматически запускает сборку и публикацию на `mizhnami.space`**.
+Проєкт підключено до Vercel через GitHub: **кожен `git push` у гілку `main` автоматично запускає збірку та публікацію на [mizhnami.space](https://mizhnami.space)**.
 
-### Шаг 1. Проверьте сайт локально
+1. **👀 Перевірте локально**
+   ```bash
+   DJANGO_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8001
+   ```
+   Відкрийте `http://127.0.0.1:8001/` та перевірте ПК і мобільну версію.
 
-Запустите сервер и откройте http://127.0.0.1:8001/ (проверьте и десктоп, и мобильный вид в DevTools):
+2. **📦 Оновіть версію CSS і зберіть статику** *(якщо змінювали файли в `main/static/`)*
+   - Збільште `?v=...` біля `modern.css` у `main/templates/main/index.html` (наприклад, `?v=61` → `?v=62`).
+   - Виконайте:
+     ```bash
+     .venv/bin/python manage.py collectstatic --noinput
+     ```
+
+3. **🧪 Проженіть автотести**
+   ```bash
+   .venv/bin/python manage.py test
+   ```
+
+4. **📤 Закомітьте й відправте у GitHub**
+   ```bash
+   git status -s          # переконайтесь, що .env НЕ в списку
+   git add main/ staticfiles/
+   git commit -m "короткий опис змін"
+   git push origin main
+   ```
+
+5. **⏱️ Дочекайтесь автодеплою на Vercel**
+   - За **30–60 секунд** у панелі **Vercel → `mizhnami` → Deployments** з’явиться статус **Ready**.
+   - Оновіть **mizhnami.space** (`Cmd + Shift + R` за потреби).
+
+#### 🔐 Змінні середовища на Vercel
+
+Локальний `.env` не пушиться в GitHub. Для продакшену задайте змінні в **Vercel → Project Settings → Environment Variables**:
+
+| Змінна | Обов’язкова | Опис |
+| :--- | :---: | :--- |
+| `DJANGO_SECRET_KEY` | ✅ | Довгий випадковий ключ (без нього Django в `DEBUG=0` не стартує) |
+| `DJANGO_DEBUG` | ➖ | У продакшені має бути `0` (або не задано) |
+| `TELEGRAM_BOT_TOKEN` | ✅ | Токен бота від `@BotFather` |
+| `TELEGRAM_CHAT_ID` | ✅ | ID чату / акаунта для отримання заявок |
+| `TELEGRAM_DIRECT_URL` | ⭐ | Пряме посилання на Telegram (`https://t.me/...`) |
+| `WHATSAPP_DIRECT_URL` | ⭐ | Пряме посилання на WhatsApp (`https://wa.me/380...`) |
+
+> 🔁 **Важливо:** після зміни будь-якої змінної у Vercel натисніть **Deployments → ⋯ → Redeploy**, щоб нова конфігурація застосувалась.
+
+#### 🛠️ Часті проблеми та рішення
+
+- **🎨 На локалці стилі оновилися, а на `mizhnami.space` — старі:** забули виконати `collectstatic`, закомітити `staticfiles/` або підняти `?v=...` в `index.html`.
+- **🔗 На сайті старі посилання Telegram / WhatsApp:** оновіть `TELEGRAM_DIRECT_URL` / `WHATSAPP_DIRECT_URL` у змінних Vercel і зробіть **Redeploy**.
+- **❌ Форма повертає `502`:** перевірте `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID` у Vercel та переконайтесь, що ви натиснули `/start` у своєму боті.
+- **🔒 Локально редиректить на HTTPS або просить `DJANGO_SECRET_KEY`:** запускайте з префіксом `DJANGO_DEBUG=1`.
+
+---
+
+## 🇬🇧 English Version
+
+### ✨ Tech Stack
+
+- 🐍 **Backend:** Django 6.1 (fully *stateless* — no database required, serverless-ready on Vercel)
+- 🎨 **Frontend:** Django Templates (HTML), Tailwind CSS + custom `modern.css` (Liquid Glass aesthetic, GPU animations), Vanilla JS
+- 📦 **Production Static Files:** `WhiteNoise` serving from `staticfiles/`
+- 📨 **Booking Notifications:** Telegram Bot API (direct synchronous delivery)
+- 🚀 **Hosting & CI/CD:** Vercel (`@vercel/python` + `config/wsgi.py`)
+
+---
+
+### 🏗️ How Django Works in This Project
+
+This project intentionally runs **without a database** (`DATABASES = {}` in `config/settings.py`), making it lightweight, zero-maintenance, and natively compatible with Vercel Serverless Functions.
+
+#### 📁 Project Structure
+
+```text
+Sophia/
+├── config/                     # ⚙️ Django project configuration
+│   ├── settings.py             # Settings, .env loader, ALLOWED_HOSTS, CSRF, messenger URLs
+│   ├── urls.py                 # Root URL router → delegates to main/urls.py
+│   └── wsgi.py                 # Vercel entrypoint (wraps Django app with WhiteNoise)
+├── main/                       # 🌿 Main application
+│   ├── content.py              # Copy & SVG icons ("states" and "conversation topics")
+│   ├── views.py                # Views: index (GET /) and booking_create (POST /booking/)
+│   ├── forms.py                # Booking form validation + anti-spam honeypot field
+│   ├── notifications.py        # Sends booking payloads to Telegram Bot API
+│   ├── urls.py                 # App routes (/ and /booking/)
+│   ├── tests.py                # Automated test suite (15 tests)
+│   ├── management/commands/
+│   │   └── test_telegram.py    # CLI check for Telegram Bot connectivity
+│   ├── templates/main/
+│   │   └── index.html          # Main landing page template + inline JS
+│   └── static/main/            # 🎨 Source static assets (edit ONLY here)
+│       ├── css/tailwind.css    # Compiled Tailwind utility classes
+│       ├── css/modern.css      # Custom styles, Liquid Glass theme & animations
+│       ├── img/                # Video poster & images
+│       └── video/              # Seamless looping MP4 / WebM animation
+├── staticfiles/                # 📦 Collected static assets (generated via collectstatic for Vercel)
+├── vercel.json                 # ☁️ Vercel routing config → config/wsgi.py
+├── requirements.txt            # 📋 Python dependencies
+├── .env.example                # 📝 Environment variables template
+└── .env                        # 🔐 Local secrets & links (gitignored)
+```
+
+#### 🔄 Request Lifecycle
+
+1. **Page Load (`GET /`):**
+   - `vercel.json` routes all requests to `config/wsgi.py` (`app`).
+   - Requests under `/static/...` are served directly from `staticfiles/` by `WhiteNoise`.
+   - Requests to `/` hit `main/views.py → index()`, which loads structured content from `main/content.py` and messenger URLs from `settings.py`, then renders `main/templates/main/index.html`.
+
+2. **Booking Submission (`POST /booking/`):**
+   - Client-side JS validates fields and sends an AJAX `POST` request with a `CSRF` token to `main/views.py → booking_create()`.
+   - `BookingForm` (`main/forms.py`) validates `name`, `contact`, `topic`, and the hidden `website` honeypot (bots get a silent `200 {"ok": true}` without triggering Telegram).
+   - Invalid submissions return `400` JSON with friendly Ukrainian error messages.
+   - Valid submissions synchronously notify Telegram via `main/notifications.py → notify_booking()` and return `200 {"ok": true}` (or `502` on delivery failure).
+
+#### 📦 Static Assets (`main/static/` vs `staticfiles/`)
+
+- 💻 **Locally (`DJANGO_DEBUG=1`):** Django's dev server serves directly from `main/static/`.
+- ☁️ **On Vercel (`DJANGO_DEBUG=0`):** `WhiteNoise` in `config/wsgi.py` serves strictly from `staticfiles/`.
+- ⚠️ Always run `collectstatic` and commit `staticfiles/` after editing CSS, images, or video, and bump the `?v=...` cache-buster on `modern.css` in `index.html`.
+
+---
+
+### 💻 Local Development
+
 ```bash
+# 1. Create & activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Create .env from template and fill in your tokens/URLs
+cp .env.example .env
+
+# 4. Run tests (expected: Ran 15 tests ... OK)
+.venv/bin/python manage.py test
+
+# 5. Verify Telegram Bot setup
+.venv/bin/python manage.py test_telegram
+
+# 6. Start local dev server
 DJANGO_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8001
 ```
 
-### Шаг 2. Обновите кэш-бастер и соберите статику (если менялись файлы в `main/static/`)
+> 💡 **Note:** `.env` is read once on server startup — restart `runserver` after editing `.env`.
 
-1. Если правили `main/static/main/css/modern.css`, откройте `main/templates/main/index.html` и увеличьте номер версии в строке подключения стилей (например, `?v=59` → `?v=60`):
-   ```html
-   <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=60">
-   ```
-2. Скопируйте обновлённую статику в `staticfiles/` (именно её раздаёт WhiteNoise на Vercel):
+---
+
+### 🚀 Step-by-Step Deploy Guide (GitHub → Vercel)
+
+Vercel is connected to GitHub: **every `git push` to `main` automatically builds and deploys to [mizhnami.space](https://mizhnami.space)**.
+
+1. **👀 Preview locally** at `http://127.0.0.1:8001/` (both desktop & mobile).
+2. **📦 Bump CSS version & collect static files** *(whenever `main/static/` changed)*:
+   - Increment `?v=...` on `modern.css` in `main/templates/main/index.html`.
+   - Run:
+     ```bash
+     .venv/bin/python manage.py collectstatic --noinput
+     ```
+3. **🧪 Run the test suite**:
    ```bash
-   .venv/bin/python manage.py collectstatic --noinput
+   .venv/bin/python manage.py test
    ```
+4. **📤 Commit & push to `main`**:
+   ```bash
+   git status -s          # verify .env is NOT listed
+   git add main/ staticfiles/
+   git commit -m "brief description of changes"
+   git push origin main
+   ```
+5. **⏱️ Verify live deployment**:
+   - Wait **30–60 seconds** for **Ready** status in **Vercel → `mizhnami` → Deployments**, then refresh **mizhnami.space**.
 
-### Шаг 3. Прогоните автотесты
+#### 🔐 Production Environment Variables (Vercel)
 
-Убедитесь, что все 15 тестов проходят без ошибок:
-```bash
-.venv/bin/python manage.py test
-```
-Ожидаемый результат в конце вывода: `Ran 15 tests in ...s` → `OK`.
+Configure in **Vercel → Project Settings → Environment Variables** (local `.env` is never committed):
 
-### Шаг 4. Проверьте изменённые файлы и отправьте в GitHub
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `DJANGO_SECRET_KEY` | ✅ | Long random secret key (required when `DEBUG=0`) |
+| `DJANGO_DEBUG` | ➖ | Keep `0` (or unset) in production |
+| `TELEGRAM_BOT_TOKEN` | ✅ | Bot token from `@BotFather` |
+| `TELEGRAM_CHAT_ID` | ✅ | Target chat / user ID for booking alerts |
+| `TELEGRAM_DIRECT_URL` | ⭐ | Direct Telegram button link (`https://t.me/...`) |
+| `WHATSAPP_DIRECT_URL` | ⭐ | Direct WhatsApp button link (`https://wa.me/380...`) |
 
-```bash
-# Посмотреть, какие файлы изменены
-git status -s
-```
-> Убедитесь, что `.env` **не** отображается в списке (он добавлен в `.gitignore` и никогда не должен попадать в репозиторий).
+> 🔁 **Important:** After editing environment variables in Vercel, trigger **Deployments → ⋯ → Redeploy** so the running build picks up the new values.
 
-Закоммитьте изменения и запушьте в `main`:
-```bash
-git add main/ staticfiles/
-git commit -m "краткое описание изменений"
-git push origin main
-```
-*(Если редактировали также `README.md`, `config/settings.py` или `requirements.txt` — добавьте их в `git add` явно.)*
+#### 🛠️ Troubleshooting
 
-### Шаг 5. Дождитесь автодеплоя Vercel
-
-1. После `git push origin main` Vercel автоматически перехватит коммит и соберёт новую версию (обычно **30–60 секунд**).
-2. Статус сборки можно отслеживать в панели **Vercel → проект `mizhnami` → Deployments**.
-3. После статуса **Ready** обновите **mizhnami.space** (при необходимости с жёстким обновлением `Cmd + Shift + R`).
-
----
-
-## Переменные окружения в продакшене (Vercel)
-
-Локальный файл `.env` не отправляется на GitHub. Все секреты и ссылки для боевого сайта хранятся в панели Vercel:
-
-**Vercel → проект `mizhnami` → Settings → Environment Variables**
-
-| Переменная | Обязательна | Описание и пример |
-| --- | :---: | --- |
-| `DJANGO_SECRET_KEY` | Да | Длинная случайная строка (без неё в `DEBUG=0` Django не запустится) |
-| `DJANGO_DEBUG` | Нет | В проде должно быть `0` (или не задано — по умолчанию `0`) |
-| `TELEGRAM_BOT_TOKEN` | Да | Токен бота от `@BotFather` для доставки заявок с формы |
-| `TELEGRAM_CHAT_ID` | Да | ID чата / пользователя, куда бот присылает заявки |
-| `TELEGRAM_DIRECT_URL` | Желательно | Прямая ссылка на кнопку Telegram (`https://t.me/ваш_ник`) |
-| `WHATSAPP_DIRECT_URL` | Желательно | Прямая ссылка на кнопку WhatsApp (`https://wa.me/380XXXXXXXXX`) |
-
-> **Важно:** После добавления или изменения любой переменной в Vercel нужно вручную пересобрать текущий деплой (**Deployments → ⋯ → Redeploy**), иначе старая сборка продолжит работать со старыми значениями.
-
----
-
-## Частые проблемы и решения
-
-- **На локальном сервере всё обновилось, а на `mizhnami.space` старые стили:**
-  Забыли выполнить `.venv/bin/python manage.py collectstatic --noinput` и закоммитить `staticfiles/`, либо не подняли `?v=...` в `index.html`.
-- **На сайте открываются старые ссылки на Telegram / WhatsApp:**
-  Обновили `.env` локально, но не обновили `TELEGRAM_DIRECT_URL` / `WHATSAPP_DIRECT_URL` в **Vercel → Settings → Environment Variables** (или не сделали **Redeploy**).
-- **Форма на сайте выдаёт ошибку доставки (`502`):**
-  Проверьте `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` в переменных Vercel и убедитесь, что вы написали боту `/start` с нужного аккаунта. Локально это проверяется командой `.venv/bin/python manage.py test_telegram`.
-- **Локально `runserver` ругается на `DJANGO_SECRET_KEY` или делает редирект на HTTPS:**
-  В `.env` стоит `DJANGO_DEBUG=0`. Запускайте сервер с `DJANGO_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8001`.
+- **🎨 Changes show locally but not on `mizhnami.space`:** Run `.venv/bin/python manage.py collectstatic --noinput`, commit `staticfiles/`, and bump `?v=...` in `index.html`.
+- **🔗 Old Telegram / WhatsApp links on prod:** Update `TELEGRAM_DIRECT_URL` / `WHATSAPP_DIRECT_URL` in Vercel Environment Variables and **Redeploy**.
+- **❌ Booking form returns `502`:** Double-check `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` in Vercel and make sure you sent `/start` to your bot.
+- **🔒 Local HTTPS redirect / missing `SECRET_KEY` error:** Run with `DJANGO_DEBUG=1 .venv/bin/python manage.py runserver 127.0.0.1:8001`.
