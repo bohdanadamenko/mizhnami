@@ -1124,7 +1124,7 @@
             petals = Array.from({ length: petalCount }, (_, i) => ({
                 x: (width / petalCount) * i + (Math.random() - 0.5) * 70,
                 y: Math.random() * height,
-                size: (isSmall ? 28 : 38) + Math.random() * (isSmall ? 16 : 24),
+                size: (isSmall ? 34 : 46) + Math.random() * (isSmall ? 18 : 26),
                 vx: 0.1 + Math.random() * 0.14,
                 vy: -(0.11 + Math.random() * 0.14),
                 angle: Math.random() * Math.PI * 2,
@@ -1256,25 +1256,29 @@
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(angle);
-            ctx.scale(1, 0.76 + Math.sin(sway) * 0.24);
+            ctx.scale(1, 0.78 + Math.sin(sway) * 0.22);
             ctx.globalAlpha = alpha;
 
             const w = size * 0.52;
             const h = size;
 
-            const grad = ctx.createLinearGradient(0, -h * 0.56, 0, h * 0.56);
+            const grad = ctx.createLinearGradient(0, -h * 0.58, 0, h * 0.54);
             grad.addColorStop(0, palette.tip);
-            grad.addColorStop(0.55, palette.mid);
-            grad.addColorStop(1, palette.base);
+            grad.addColorStop(0.52, palette.mid);
+            grad.addColorStop(0.88, palette.base);
+            grad.addColorStop(1, 'rgba(255, 252, 248, 0.65)');
 
             ctx.shadowColor = 'rgba(116, 78, 68, 0.15)';
             ctx.shadowBlur = 9;
             ctx.shadowOffsetY = 3;
 
+            // Природний силует пелюстки лілії/лотоса: загострений кінчик, об’ємна чаша, звужена ніжка
             ctx.beginPath();
-            ctx.moveTo(0, -h * 0.56);
-            ctx.bezierCurveTo(w, -h * 0.22, w * 0.88, h * 0.32, 0, h * 0.56);
-            ctx.bezierCurveTo(-w * 0.88, h * 0.32, -w, -h * 0.22, 0, -h * 0.56);
+            ctx.moveTo(0, -h * 0.58);
+            ctx.bezierCurveTo(w * 0.78, -h * 0.34, w * 1.04, h * 0.08, w * 0.24, h * 0.46);
+            ctx.quadraticCurveTo(w * 0.08, h * 0.54, 0, h * 0.56);
+            ctx.quadraticCurveTo(-w * 0.08, h * 0.54, -w * 0.24, h * 0.46);
+            ctx.bezierCurveTo(-w * 1.04, h * 0.08, -w * 0.78, -h * 0.34, 0, -h * 0.58);
             ctx.closePath();
 
             ctx.fillStyle = grad;
@@ -1284,15 +1288,75 @@
             ctx.shadowBlur = 0;
             ctx.shadowOffsetY = 0;
 
-            ctx.lineWidth = 1.3;
+            // Делікатний світловий об’єм на лівій половинці пелюстки
+            ctx.save();
+            ctx.clip();
+            const sheen = ctx.createLinearGradient(-w, -h * 0.2, w * 0.15, h * 0.1);
+            sheen.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+            sheen.addColorStop(0.55, 'rgba(255, 255, 255, 0.08)');
+            sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = sheen;
+            ctx.fillRect(-w * 1.1, -h * 0.6, w * 1.15, h * 1.2);
+
+            // Ботанічна структура прожилок лілії (центральна + віялові поздовжні + тонкі бічні відгалуження)
+            ctx.lineCap = 'round';
+
+            // 1. Центральна жилка від основи до кінчика
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.53);
+            ctx.quadraticCurveTo(w * 0.05, 0, 0, -h * 0.49);
+            ctx.lineWidth = 1.15;
             ctx.strokeStyle = palette.stroke;
             ctx.stroke();
 
+            // 2. Поздовжні дугові прожилки (характерна текстура пелюсток лілії/лотоса)
+            const arcs = [
+                { spread: 0.34, topY: -0.42, width: 0.78 },
+                { spread: 0.64, topY: -0.28, width: 0.62 }
+            ];
+            arcs.forEach(a => {
+                [-1, 1].forEach(side => {
+                    ctx.beginPath();
+                    ctx.moveTo(side * w * 0.04, h * 0.48);
+                    ctx.bezierCurveTo(
+                        side * w * a.spread, h * 0.22,
+                        side * w * (a.spread * 1.18), -h * 0.1,
+                        side * w * (a.spread * 0.22), h * a.topY
+                    );
+                    ctx.lineWidth = a.width;
+                    ctx.strokeStyle = palette.vein;
+                    ctx.stroke();
+                });
+            });
+
+            // 3. Делікатні бічні «пір’їнкові» жилки від центральної осі
+            const ribs = [
+                { y0: 0.28, y1: 0.06, x1: 0.44 },
+                { y0: 0.08, y1: -0.14, x1: 0.54 },
+                { y0: -0.12, y1: -0.32, x1: 0.36 }
+            ];
+            ribs.forEach(r => {
+                [-1, 1].forEach(side => {
+                    ctx.beginPath();
+                    ctx.moveTo(0, h * r.y0);
+                    ctx.quadraticCurveTo(side * w * r.x1 * 0.55, h * (r.y0 + r.y1) * 0.5, side * w * r.x1, h * r.y1);
+                    ctx.lineWidth = 0.55;
+                    ctx.strokeStyle = palette.vein;
+                    ctx.stroke();
+                });
+            });
+            ctx.restore();
+
+            // Чіткий зовнішній контур пелюстки
             ctx.beginPath();
-            ctx.moveTo(0, -h * 0.38);
-            ctx.quadraticCurveTo(w * 0.14, 0, 0, h * 0.42);
-            ctx.lineWidth = 0.95;
-            ctx.strokeStyle = palette.vein;
+            ctx.moveTo(0, -h * 0.58);
+            ctx.bezierCurveTo(w * 0.78, -h * 0.34, w * 1.04, h * 0.08, w * 0.24, h * 0.46);
+            ctx.quadraticCurveTo(w * 0.08, h * 0.54, 0, h * 0.56);
+            ctx.quadraticCurveTo(-w * 0.08, h * 0.54, -w * 0.24, h * 0.46);
+            ctx.bezierCurveTo(-w * 1.04, h * 0.08, -w * 0.78, -h * 0.34, 0, -h * 0.58);
+            ctx.closePath();
+            ctx.lineWidth = 1.25;
+            ctx.strokeStyle = palette.stroke;
             ctx.stroke();
 
             ctx.restore();
