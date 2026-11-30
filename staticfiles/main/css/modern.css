@@ -1388,7 +1388,6 @@ header.scrolled .mobile-glass-drawer {
     -webkit-backdrop-filter: var(--glass-blur);
     border-radius: var(--radius-xl);
     box-shadow: var(--glass-rim-shadow);
-    transition: height 0.52s var(--ease-out-expo);
 }
 
 .state-showcase::before {
@@ -1401,34 +1400,140 @@ header.scrolled .mobile-glass-drawer {
     pointer-events: none;
 }
 
-.state-content-head,
-.state-content-desc {
+/* Виразний скляний перелив світла при зміні вкладки (чистий GPU transform, нуль гальмувань) */
+.state-glass-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    background: linear-gradient(
+        108deg,
+        transparent 12%,
+        rgba(232, 166, 158, 0.32) 34%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(156, 194, 150, 0.28) 66%,
+        transparent 88%
+    );
+    transform: translate3d(-110%, 0, 0);
+    will-change: transform, opacity;
+}
+
+.state-glass-sheen.is-sweeping-fwd {
+    animation: stateGlassSweepFwd 1.15s cubic-bezier(0.32, 0.68, 0.32, 1) forwards;
+}
+
+.state-glass-sheen.is-sweeping-bwd {
+    animation: stateGlassSweepBwd 1.15s cubic-bezier(0.32, 0.68, 0.32, 1) forwards;
+}
+
+@keyframes stateGlassSweepFwd {
+    0% { opacity: 0; transform: translate3d(-105%, 0, 0); }
+    24% { opacity: 1; }
+    78% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(105%, 0, 0); }
+}
+
+@keyframes stateGlassSweepBwd {
+    0% { opacity: 0; transform: translate3d(105%, 0, 0); }
+    24% { opacity: 1; }
+    78% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(-105%, 0, 0); }
+}
+
+/* Всі стани в одній комірці гріду на ПК; на мобільних неактивні сховані, щоб кнопка була одразу під текстом */
+.state-slides-stack {
+    display: grid;
+    align-items: start;
+}
+
+.state-cta-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .state-cta-col {
+        align-items: flex-end;
+        justify-content: center;
+        min-height: 3.5rem;
+    }
+}
+
+.state-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(calc(var(--state-dir, 1) * -20px), 0, 0);
     transition:
-        opacity 0.36s var(--ease-out-expo),
-        transform 0.44s var(--ease-out-expo),
-        filter 0.36s var(--ease-out-expo);
+        opacity 0.38s ease,
+        transform 0.44s ease,
+        visibility 0s linear 0.38s;
     will-change: opacity, transform;
 }
 
-.state-content-desc {
-    transition-delay: 50ms;
+.state-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0s linear 0s;
 }
 
-#state-icon-box {
-    transition: transform 0.4s var(--ease-spring);
+@media (max-width: 767px) {
+    .state-slide:not(.is-active) {
+        display: none;
+    }
 }
 
-.state-showcase.is-switching .state-content-head,
-.state-showcase.is-switching .state-content-desc {
-    opacity: 0;
-    transform: translateY(6px);
-    filter: blur(2.5px);
-    transition-duration: 0.16s;
-    transition-delay: 0ms;
+.state-line-anim {
+    height: 1.75px;
+    width: 84px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--sage-500), var(--clay-400), transparent);
+    transform-origin: left center;
 }
 
-.state-showcase.is-switching #state-icon-box {
-    transform: scale(0.9);
+.state-slide.is-active .state-icon-anim {
+    animation: stateIconIn 0.82s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
+}
+
+.state-slide.is-active .state-title-anim {
+    animation: stateTitleIn 0.92s cubic-bezier(0.22, 0.61, 0.36, 1) 0.16s both;
+}
+
+.state-slide.is-active .state-line-anim {
+    animation: stateLineIn 0.96s cubic-bezier(0.22, 0.61, 0.36, 1) 0.24s both;
+}
+
+.state-slide.is-active .state-desc-anim {
+    animation: stateDescIn 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s both;
+}
+
+@keyframes stateIconIn {
+    from { opacity: 0; transform: translate3d(calc(var(--state-dir, 1) * 16px), 0, 0) scale(0.9); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes stateTitleIn {
+    from { opacity: 0; transform: translate3d(calc(var(--state-dir, 1) * 22px), 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes stateLineIn {
+    from { opacity: 0; transform: scaleX(0); }
+    to { opacity: 0.92; transform: scaleX(1); }
+}
+
+@keyframes stateDescIn {
+    from { opacity: 0; transform: translate3d(calc(var(--state-dir, 1) * 18px), 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* =========================================================
