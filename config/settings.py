@@ -108,7 +108,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# Бази даних немає: контент береться з Google Таблиць, заявки йдуть у Telegram.
+# Бази даних немає: контент зберігається у main/content.py, заявки йдуть у Telegram.
 DATABASES = {}
 
 # Internationalization

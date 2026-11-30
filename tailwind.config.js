@@ -1,4 +1,4 @@
-/** Збірка: npx tailwindcss@3 -c tailwind.config.js -i tailwind/input.css -o main/static/main/css/tailwind.css --minify */
+/** Збірка: npx tailwindcss@3 -c tailwind.config.js -i tailwind/input.css -o main/static/main/css/tailwind.css --minify && python manage.py collectstatic --noinput */
 module.exports = {
   content: ['./main/templates/**/*.html'],
   theme: {

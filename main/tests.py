@@ -6,6 +6,7 @@ from django.urls import reverse
 from . import content
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)
 class BookingTests(SimpleTestCase):
     def setUp(self):
         self.url = reverse('main:booking')
@@ -28,6 +29,9 @@ class BookingTests(SimpleTestCase):
     def test_missing_fields_rejected(self, notify):
         r = self.client.post(self.url, {'name': '', 'contact': ''})
         self.assertEqual(r.status_code, 400)
+        errors = r.json()['errors']
+        self.assertIn('звертатися', errors['name'][0])
+        self.assertIn('telegram', errors['contact'][0])
         notify.assert_not_called()
 
     @mock.patch('main.views.notify_booking')
@@ -100,6 +104,7 @@ class TelegramNotificationTests(SimpleTestCase):
         self.assertFalse(notify_booking('Тест', '@contact'))
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)
 class ContentTests(SimpleTestCase):
     def test_states_and_topics_present(self):
         self.assertEqual(len(content.get_states()), 3)
