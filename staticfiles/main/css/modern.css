@@ -573,32 +573,57 @@ header.scrolled .mobile-glass-drawer {
 }
 
 .hamburger-glass-btn {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(248, 241, 233, 0.64));
-    backdrop-filter: blur(18px) saturate(190%);
-    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    position: relative;
+    overflow: hidden;
+    background: transparent;
     border-radius: 15px;
-    border: 1.25px solid rgba(154, 130, 108, 0.54);
+    border: none;
     box-shadow:
-        inset 0 1.5px 0 #FFFFFF,
-        0 8px 18px -8px rgba(24, 34, 22, 0.18);
+        0 0 0 1px rgba(26, 36, 26, 0.09),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -1px 1px rgba(182, 142, 112, 0.16),
+        0 6px 14px -4px rgba(22, 32, 20, 0.2),
+        0 2px 5px -1px rgba(22, 32, 20, 0.1);
     color: var(--ink-950);
-    transition: transform 0.28s var(--ease-spring), border-color 0.28s ease, box-shadow 0.28s ease;
+    transition: transform 0.28s var(--ease-spring), background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.hamburger-glass-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.2px;
+    background: var(--glass-border-grad);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .hamburger-glass-btn:active {
-    transform: scale(0.9);
+    transform: scale(0.92);
+    background-color: rgba(143, 169, 135, 0.14);
+    box-shadow:
+        0 0 0 1px rgba(26, 36, 26, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 2px 6px -2px rgba(22, 32, 20, 0.16);
 }
 
 .hamburger-glass-btn.is-open {
-    border-color: #2A4228;
+    background-color: rgba(143, 169, 135, 0.16);
     box-shadow:
-        0 0 0 3px rgba(102, 136, 94, 0.26),
-        inset 0 1.5px 0 #FFFFFF,
-        0 10px 20px -8px rgba(24, 34, 22, 0.22);
+        0 0 0 1px rgba(42, 66, 40, 0.3),
+        0 0 0 3px rgba(102, 136, 94, 0.18),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+        0 8px 18px -5px rgba(22, 32, 20, 0.22);
 }
 
 .hamburger-lines {
     position: relative;
+    z-index: 2;
     width: 18px;
     height: 14px;
     display: block;
@@ -1363,6 +1388,7 @@ header.scrolled .mobile-glass-drawer {
     -webkit-backdrop-filter: var(--glass-blur);
     border-radius: var(--radius-xl);
     box-shadow: var(--glass-rim-shadow);
+    transition: height 0.52s var(--ease-out-expo);
 }
 
 .state-showcase::before {
@@ -1375,8 +1401,35 @@ header.scrolled .mobile-glass-drawer {
     pointer-events: none;
 }
 
-.panel-fade { animation: panelFade 0.42s var(--ease-spring); }
-@keyframes panelFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.state-content-head,
+.state-content-desc {
+    transition:
+        opacity 0.36s var(--ease-out-expo),
+        transform 0.44s var(--ease-out-expo),
+        filter 0.36s var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+
+.state-content-desc {
+    transition-delay: 50ms;
+}
+
+#state-icon-box {
+    transition: transform 0.4s var(--ease-spring);
+}
+
+.state-showcase.is-switching .state-content-head,
+.state-showcase.is-switching .state-content-desc {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2.5px);
+    transition-duration: 0.16s;
+    transition-delay: 0ms;
+}
+
+.state-showcase.is-switching #state-icon-box {
+    transform: scale(0.9);
+}
 
 /* =========================================================
    СЕКЦІЯ 02: «МІЙ ШЛЯХ» — СКЛЯНА ВІТРИНА ІЛЮСТРАЦІЇ
