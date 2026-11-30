@@ -1493,10 +1493,11 @@ header.scrolled .mobile-glass-drawer {
 }
 
 .state-line-anim {
-    height: 1.75px;
-    width: 84px;
+    height: 3px;
+    width: 92px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, var(--sage-500), var(--clay-400), transparent);
+    background: linear-gradient(90deg, rgba(126, 160, 120, 0.85) 0%, rgba(206, 168, 150, 0.85) 50%, rgba(226, 150, 142, 0.9) 100%);
+    box-shadow: 0 1px 6px -1px rgba(226, 150, 142, 0.35);
     transform-origin: left center;
 }
 
