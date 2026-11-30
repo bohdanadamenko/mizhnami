@@ -14,9 +14,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cg fill='none' stroke='%23182314' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M110 112 C 82 82, 84 42, 110 12 C 136 42, 138 82, 110 112 Z' stroke-width='9'/%3E%3Cpath d='M104 112 C 66 96, 52 60, 44 38 C 74 44, 102 68, 108 110' stroke-width='8'/%3E%3Cpath d='M116 112 C 154 96, 168 60, 176 38 C 146 44, 118 68, 112 110' stroke-width='8'/%3E%3Ccircle cx='110' cy='56' r='9' fill='%23466E20' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="stylesheet" href="{% static 'main/css/tailwind.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=37">
 </head>
-<body class="antialiased selection:bg-lime-300 selection:text-lime-900">
+<body class="antialiased">
 
     <!-- Спільний символ логотипу лотоса -->
     <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
@@ -42,41 +42,45 @@
 
     <!-- Плаваюча капсульна навігація -->
     <header class="sticky top-4 z-40 site-shell">
-        <nav class="glass-header-bar" aria-label="головна навігація">
-            <div class="flex items-center justify-between gap-3">
-                <a href="#" class="flex items-center gap-2.5 group text-lime-900" aria-label="mizhnami — на початок">
-                    <svg class="brand-logo-icon" aria-hidden="true"><use href="#lotus-mark"/></svg>
-                    <div class="flex flex-col justify-center">
-                        <span class="brand-wordmark">mizhnami</span>
-                        <span class="brand-sub">простір довіри</span>
+        <div class="relative">
+            <nav class="glass-header-bar" aria-label="головна навігація">
+                <div class="flex items-center justify-between gap-3">
+                    <a href="#" class="flex items-center gap-2.5 group text-lime-900" aria-label="mizhnami — на початок">
+                        <svg class="brand-logo-icon" aria-hidden="true"><use href="#lotus-mark"/></svg>
+                        <div class="flex flex-col justify-center">
+                            <span class="brand-wordmark">mizhnami</span>
+                            <span class="brand-sub">простір довіри</span>
+                        </div>
+                    </a>
+
+                    <div class="nav-pill-group">
+                        <a href="#philosophy" class="nav-link">цілісність підходу</a>
+                        <a href="#about" class="nav-link">мій шлях</a>
+                        <a href="#requests" class="nav-link">запити</a>
+                        <a href="#format" class="nav-link">формат та етика</a>
                     </div>
-                </a>
 
-                <div class="nav-pill-group">
-                    <a href="#philosophy" class="nav-link">цілісність підходу</a>
-                    <a href="#about" class="nav-link">мій шлях</a>
-                    <a href="#requests" class="nav-link">запити</a>
-                    <a href="#format" class="nav-link">формат та етика</a>
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-topic="загальний запит на знайомство" class="open-booking btn-primary btn-primary-sm btn-magnetic hidden sm:block">
+                            <span>записатися</span>
+                        </button>
+                        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="відкрити меню" class="mobile-menu-btn hamburger-glass-btn w-11 h-11 items-center justify-center">
+                            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12"/></svg>
+                        </button>
+                    </div>
                 </div>
+            </nav>
 
-                <div class="flex items-center gap-2">
-                    <button type="button" data-topic="загальний запит на знайомство" class="open-booking btn-primary btn-primary-sm btn-magnetic hidden sm:block">
-                        <span>записатися</span>
-                    </button>
-                    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="відкрити меню" class="mobile-menu-btn sub-card w-11 h-11 items-center justify-center text-lime-900">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                    </button>
-                </div>
+            <!-- Окремий сусідній шар скла (поза backdrop-filter nav), щоб розмиття було на 100% ідентичним хедеру -->
+            <div id="mobile-menu" class="hidden mobile-glass-drawer" role="navigation" aria-label="мобільне меню">
+                <a href="#philosophy" class="mobile-link mobile-glass-link"><span>цілісність підходу</span><span class="card-index">01</span></a>
+                <a href="#about" class="mobile-link mobile-glass-link"><span>мій шлях</span><span class="card-index">02</span></a>
+                <a href="#requests" class="mobile-link mobile-glass-link"><span>запити</span><span class="card-index">03</span></a>
+                <a href="#format" class="mobile-link mobile-glass-link"><span>формат та етика</span><span class="card-index">04</span></a>
+                <button type="button" data-topic="загальний запит на знайомство" class="open-booking btn-primary mt-1.5 w-full">записатися на розмову</button>
             </div>
-
-            <div id="mobile-menu" class="hidden pt-4 mt-3 border-t border-lime-600/20 flex-col gap-1 text-sm font-medium text-lime-900">
-                <a href="#philosophy" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-lime-100">цілісність підходу</a>
-                <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-lime-100">мій шлях</a>
-                <a href="#requests" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-lime-100">запити</a>
-                <a href="#format" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-lime-100">формат та етика</a>
-                <button type="button" data-topic="загальний запит на знайомство" class="open-booking btn-primary mt-2 w-full">записатися на розмову</button>
-            </div>
-        </nav>
+        </div>
     </header>
 
     <main class="relative z-10 site-shell page-flow">
@@ -114,9 +118,9 @@
                 </div>
 
                 <div style="--i:4" class="hero-meta-strip">
-                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span>онлайн та в <span class="preserve-case">Одесі</span></span>
-                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span>зустрічі 60–75 хвилин</span>
-                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span>повна конфіденційність</span>
+                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>онлайн та в <span class="preserve-case">Одесі</span></span></span>
+                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>зустрічі 60–75 хвилин</span></span>
+                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>повна конфіденційність</span></span>
                 </div>
             </div>
 
@@ -205,20 +209,20 @@
 
         <!-- 2. Цілісність підходу -->
         <section id="philosophy" class="space-y-6 reveal">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                <div class="max-w-2xl space-y-3">
-                    <span class="eyebrow-pill">
-                        <span class="eyebrow-dot"></span>
-                        01 • цілісність підходу
-                    </span>
-                    <h2 class="section-heading">
-                        цілісність: тіло, почуття, думки
-                    </h2>
-                    <p class="text-lime-900/75 text-base leading-relaxed">
-                        тіло, почуття й думки мають бути зʼєднані — тоді з’являється відчуття живої опори. оберіть стан, який вам зараз ближчий:
-                    </p>
-                </div>
+            <div class="max-w-2xl space-y-3">
+                <span class="eyebrow-pill">
+                    <span class="eyebrow-dot"></span>
+                    01 цілісність підходу
+                </span>
+                <h2 class="section-heading">
+                    цілісність: тіло, почуття, думки
+                </h2>
+                <p class="text-lime-900/75 text-base leading-relaxed">
+                    тіло, почуття й думки мають бути зʼєднані — тоді з’являється відчуття живої опори. оберіть стан, який вам зараз ближчий:
+                </p>
+            </div>
 
+            <div class="flex justify-center">
                 <div id="state-tabs" class="segmented-tabs" role="tablist" aria-label="стани цілісності">
                     <div id="tab-glider" class="segmented-glider" aria-hidden="true"></div>
                     {% for s in states %}
@@ -262,20 +266,30 @@
         <!-- 3. Про мене та етичні межі -->
         <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
             <div class="lg:col-span-7 bento-surface p-7 md:p-10 flex flex-col justify-between space-y-6">
-                <figure class="about-editorial-frame">
-                    <video id="about-video" autoplay loop muted playsinline preload="metadata" poster="{% static 'main/img/about-poster.jpg' %}" width="960" height="540" aria-label="анімація: жінка у медитативній позі серед лотосів">
-                        <source src="{% static 'main/video/about.webm' %}" type="video/webm">
-                        <source src="{% static 'main/video/about.mp4' %}" type="video/mp4">
-                        <img src="{% static 'main/img/about-poster.jpg' %}" alt="жінка у медитативній позі серед лотосів" width="960" height="540">
-                    </video>
-                    <figcaption class="about-caption">тіло пам’ятає стан спокою та рівноваги</figcaption>
+                <figure class="about-media-block">
+                    <figcaption class="eyebrow-pill about-overlap-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="color: var(--clay-700); flex-shrink: 0;" aria-hidden="true">
+                            <path class="icon-duotone" d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                            <path d="M9 13a3.5 3.5 0 0 1-2.3-1M15 13a3.5 3.5 0 0 0 2.3-1M12 8.5c-1.1 0-2 .6-2.4 1.5M12 8.5c1.1 0 2 .6 2.4 1.5"/>
+                        </svg>
+                        <span>тіло пам’ятає стан спокою та рівноваги</span>
+                    </figcaption>
+                    <div class="about-editorial-frame">
+                        <video id="about-video" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto" poster="{% static 'main/img/about-poster.jpg' %}" width="960" height="540" aria-label="анімація: жінка у медитативній позі серед лотосів">
+                            <source src="{% static 'main/video/about.mp4' %}" type="video/mp4">
+                            <source src="{% static 'main/video/about.webm' %}" type="video/webm">
+                            <img src="{% static 'main/img/about-poster.jpg' %}" alt="жінка у медитативній позі серед лотосів" width="960" height="540">
+                        </video>
+                    </div>
                 </figure>
 
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="eyebrow-pill">
                             <span class="eyebrow-dot"></span>
-                            02 • мій шлях і досвід
+                            02 мій шлях і досвід
                         </span>
                         <svg class="w-14 h-10 text-lime-900" aria-hidden="true"><use href="#lotus-mark"/></svg>
                     </div>
@@ -345,7 +359,7 @@
                 <div class="space-y-2.5">
                     <span class="eyebrow-pill">
                         <span class="eyebrow-dot"></span>
-                        03 • з чим ми працюємо
+                        03 з чим ми працюємо
                     </span>
                     <h2 class="section-heading">теми для наших душевних розмов</h2>
                 </div>
@@ -387,7 +401,7 @@
                 <div class="space-y-3">
                     <span class="eyebrow-pill on-dark">
                         <span class="eyebrow-dot"></span>
-                        04 • формат зустрічей
+                        04 формат зустрічей
                     </span>
                     <h2 class="section-heading">як проходять наші розмови</h2>
                     <p class="sanctuary-muted text-sm md:text-base max-w-2xl leading-relaxed">
@@ -449,20 +463,22 @@
                         </span>
                     </button>
 
-                    <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                    <div class="pt-2 direct-messengers-bar">
                         <span class="sanctuary-muted text-xs font-medium">або напряму:</span>
-                        <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати в telegram" class="messenger-pill on-dark">
-                            <svg class="w-5 h-5" style="color: #5EC2F2;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                            </svg>
-                            <span>telegram</span>
-                        </a>
-                        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати у whatsapp" class="messenger-pill on-dark">
-                            <svg class="w-5 h-5" style="color: #6CE08F;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.14-1.11l-.3-.17-3.12.82.83-3.04-.19-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.54 3.7-8.24 8.24-8.24zm-3.56 3.7c-.2 0-.44.07-.66.32-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.72 2.68 4.21 3.73.59.25 1.05.4 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.3-.26-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.66.8-.8 1-.15.19-.3.22-.55.1-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.33-.02-.45-.07-.13-.58-1.44-.8-1.97-.22-.53-.44-.45-.61-.46l-.52-.01z"/>
-                            </svg>
-                            <span>whatsapp</span>
-                        </a>
+                        <div class="direct-messengers-row">
+                            <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати в telegram" class="messenger-pill on-dark">
+                                <svg class="w-5 h-5 shrink-0" style="color: #5EC2F2;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                                <span>telegram</span>
+                            </a>
+                            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати у whatsapp" class="messenger-pill on-dark">
+                                <svg class="w-5 h-5 shrink-0" style="color: #6CE08F;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.14-1.11l-.3-.17-3.12.82.83-3.04-.19-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.54 3.7-8.24 8.24-8.24zm-3.56 3.7c-.2 0-.44.07-.66.32-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.72 2.68 4.21 3.73.59.25 1.05.4 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.3-.26-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.66.8-.8 1-.15.19-.3.22-.55.1-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.33-.02-.45-.07-.13-.58-1.44-.8-1.97-.22-.53-.44-.45-.61-.46l-.52-.01z"/>
+                                </svg>
+                                <span>whatsapp</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -471,19 +487,18 @@
 
     <footer class="relative z-10 site-shell">
         <div class="site-footer-bar">
-            <div class="flex items-center gap-4 text-lime-900">
+            <div class="flex flex-col items-center text-center gap-2.5 text-lime-900">
                 <svg class="w-14 h-10 shrink-0" aria-hidden="true"><use href="#lotus-mark"/></svg>
-                <div>
-                    <p class="font-serif text-lg font-medium text-lime-900">місце, де можна почути себе, відчути тіло і довіритися своїм виборам</p>
-                    <p class="text-xs text-lime-900/65 mt-0.5">психологічна підтримка • тілесна усвідомленість • опора</p>
-                </div>
+                <p class="font-serif text-lg font-medium text-lime-900">тут можна почути себе, відчути тіло і довіритися своїм виборам</p>
+                <p class="text-xs text-lime-900/65">психологічна підтримка • тілесна усвідомленість • опора</p>
             </div>
-            <p class="text-xs text-lime-900/60">© 2026 mizhnami. бережно та конфіденційно.</p>
+            <p class="text-xs text-lime-900/60 text-center">© 2026 mizhnami. бережно та конфіденційно.</p>
         </div>
     </footer>
 
     <!-- Модальне вікно запису -->
     <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
         <div class="modal-glass-sheet">
             <button type="button" id="modal-close" aria-label="закрити" class="modal-close-btn">✕</button>
 
@@ -540,20 +555,22 @@
                     </button>
                 </form>
 
-                <div class="pt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs text-lime-900/65 border-t border-lime-600/20">
+                <div class="pt-3 direct-messengers-bar text-xs text-lime-900/65 border-t border-lime-600/20">
                     <span>або напряму:</span>
-                    <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати в telegram" class="messenger-pill">
-                        <svg class="w-5 h-5" style="color: #229ED9;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                        </svg>
-                        <span>telegram</span>
-                    </a>
-                    <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати у whatsapp" class="messenger-pill">
-                        <svg class="w-5 h-5" style="color: #25D366;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.14-1.11l-.3-.17-3.12.82.83-3.04-.19-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.54 3.7-8.24 8.24-8.24zm-3.56 3.7c-.2 0-.44.07-.66.32-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.72 2.68 4.21 3.73.59.25 1.05.4 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.3-.26-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.66.8-.8 1-.15.19-.3.22-.55.1-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.33-.02-.45-.07-.13-.58-1.44-.8-1.97-.22-.53-.44-.45-.61-.46l-.52-.01z"/>
-                        </svg>
-                        <span>whatsapp</span>
-                    </a>
+                    <div class="direct-messengers-row">
+                        <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати в telegram" class="messenger-pill">
+                            <svg class="w-5 h-5 shrink-0" style="color: #229ED9;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>telegram</span>
+                        </a>
+                        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="написати у whatsapp" class="messenger-pill">
+                            <svg class="w-5 h-5 shrink-0" style="color: #25D366;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.14-1.11l-.3-.17-3.12.82.83-3.04-.19-.31a8.16 8.16 0 0 1-1.25-4.39c0-4.54 3.7-8.24 8.24-8.24zm-3.56 3.7c-.2 0-.44.07-.66.32-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.72 2.68 4.21 3.73.59.25 1.05.4 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.3-.26-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.66.8-.8 1-.15.19-.3.22-.55.1-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.33-.02-.45-.07-.13-.58-1.44-.8-1.97-.22-.53-.44-.45-.61-.46l-.52-.01z"/>
+                            </svg>
+                            <span>whatsapp</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -627,7 +644,7 @@
         }
         window.addEventListener('resize', () => moveTabGlider(document.querySelector('.state-tab.active')));
 
-        // ---- світлове підсвічування карток та делікатний магнітний відгук кнопок ----
+        // ---- світлове підсвічування інтерактивних карток ----
         document.querySelectorAll('.bento-interactive').forEach(card => {
             card.addEventListener('pointermove', e => {
                 const rect = card.getBoundingClientRect();
@@ -636,22 +653,13 @@
             });
         });
 
-        if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-            document.querySelectorAll('.btn-magnetic').forEach(btn => {
-                btn.addEventListener('pointermove', e => {
-                    const r = btn.getBoundingClientRect();
-                    const dx = (e.clientX - (r.left + r.width / 2)) * 0.08;
-                    const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
-                    btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px)`;
-                });
-                btn.addEventListener('pointerleave', () => {
-                    btn.style.transform = '';
-                });
-            });
-        }
-
-        // ---- підсвічування активного пункту навігації при скролі ----
+        // ---- підсвічування активного пункту навігації при скролі та кліку ----
         const navLinks = [...document.querySelectorAll('.nav-link')];
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(a => a.classList.toggle('is-active', a === link));
+            });
+        });
         const spyIo = new IntersectionObserver(entries => {
             entries.forEach(en => {
                 if (!en.isIntersecting) return;
@@ -814,20 +822,43 @@
             return true;
         }
 
+        let savedScrollY = 0;
         function openBookingModal(topic = '') {
             lastFocus = document.activeElement;
             clearAllValidation();
             formBox.classList.remove('hidden');
             successBox.classList.add('hidden');
             topicInput.value = topic;
-            modal.classList.add('open');
+
+            // Жорстка фіксація фону для iOS Safari, щоб сторінка й модалка не «їздили»
+            savedScrollY = window.scrollY || window.pageYOffset || 0;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${savedScrollY}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
             document.body.style.overflow = 'hidden';
-            setTimeout(() => nameInput.focus(), 50);
+
+            modal.classList.add('open');
+            // Автофокус лише на ПК, щоб на телефоні клавіатура не стрибала при відкритті
+            if (window.matchMedia('(pointer: fine)').matches) {
+                setTimeout(() => nameInput.focus(), 50);
+            }
         }
         function closeBookingModal() {
             modal.classList.remove('open');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
             document.body.style.overflow = '';
-            if (lastFocus) lastFocus.focus();
+            const htmlEl = document.documentElement;
+            const prevBehavior = htmlEl.style.scrollBehavior;
+            htmlEl.style.scrollBehavior = 'auto';
+            window.scrollTo(0, savedScrollY);
+            requestAnimationFrame(() => { htmlEl.style.scrollBehavior = prevBehavior; });
+            if (lastFocus && window.matchMedia('(pointer: fine)').matches) lastFocus.focus();
         }
         document.addEventListener('click', e => {
             const t = e.target.closest('.open-booking');
@@ -835,7 +866,7 @@
         });
         document.getElementById('modal-close').addEventListener('click', closeBookingModal);
         document.getElementById('success-close').addEventListener('click', closeBookingModal);
-        modal.addEventListener('click', e => { if (e.target === modal) closeBookingModal(); });
+        modal.addEventListener('click', e => { if (e.target === modal || e.target.id === 'modal-backdrop') closeBookingModal(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeBookingModal(); });
 
         form.addEventListener('submit', async e => {
@@ -908,13 +939,26 @@
         // ---- мобільне меню ----
         const menu = document.getElementById('mobile-menu');
         const toggle = document.getElementById('menu-toggle');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
         function setMenu(open) {
             menu.classList.toggle('hidden', !open);
             menu.classList.toggle('flex', open);
             toggle.setAttribute('aria-expanded', open);
+            menuIconOpen?.classList.toggle('hidden', open);
+            menuIconClose?.classList.toggle('hidden', !open);
         }
-        toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+        toggle.addEventListener('click', e => {
+            e.stopPropagation();
+            setMenu(menu.classList.contains('hidden'));
+        });
         document.querySelectorAll('.mobile-link, #mobile-menu .open-booking').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('click', e => {
+            if (!menu.classList.contains('hidden') && !e.target.closest('header')) setMenu(false);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !menu.classList.contains('hidden')) setMenu(false);
+        });
 
         // ---- поява при скролі ----
         const io = new IntersectionObserver(entries => {
@@ -922,23 +966,56 @@
         }, { threshold: 0.08 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        // ---- розумне відтворення анімації «мій шлях» (пауза поза екраном та reduced-motion) ----
+        // ---- надійне нескінченне відтворення анімації «мій шлях» (включно з iOS Safari) ----
         const aboutVideo = document.getElementById('about-video');
         if (aboutVideo) {
+            aboutVideo.muted = true;
+            aboutVideo.defaultMuted = true;
+            aboutVideo.playsInline = true;
+            aboutVideo.loop = true;
+
             if (reduceMotion) {
                 aboutVideo.removeAttribute('autoplay');
                 aboutVideo.pause();
             } else {
+                let videoVisible = false;
+                const ensurePlaying = () => {
+                    if (!videoVisible) return;
+                    const p = aboutVideo.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                };
+
+                // Гарантований перезапуск циклу, якщо мобільний браузер зупиняється наприкінці
+                aboutVideo.addEventListener('ended', () => {
+                    aboutVideo.currentTime = 0;
+                    ensurePlaying();
+                });
+                aboutVideo.addEventListener('timeupdate', () => {
+                    if (aboutVideo.duration && aboutVideo.currentTime >= aboutVideo.duration - 0.12) {
+                        aboutVideo.currentTime = 0;
+                        if (aboutVideo.paused) ensurePlaying();
+                    }
+                });
+
                 const videoIo = new IntersectionObserver(entries => {
                     entries.forEach(en => {
-                        if (en.isIntersecting) {
-                            aboutVideo.play().catch(() => {});
+                        videoVisible = en.isIntersecting;
+                        if (videoVisible) {
+                            ensurePlaying();
                         } else {
                             aboutVideo.pause();
                         }
                     });
-                }, { threshold: 0.15 });
+                }, { threshold: 0.1 });
                 videoIo.observe(aboutVideo);
+
+                // Відновлюємо відтворення після повернення у вкладку або першого дотику на мобільних
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) ensurePlaying();
+                });
+                window.addEventListener('touchstart', () => {
+                    if (aboutVideo.paused) ensurePlaying();
+                }, { once: true, passive: true });
             }
         }
 
