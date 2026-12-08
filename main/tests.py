@@ -119,3 +119,14 @@ class ContentTests(SimpleTestCase):
         html = self.client.get(reverse('main:index')).content.decode()
         for t in content.get_topics():
             self.assertIn(t['title'], html)
+        self.assertIn('og-cover.jpg', html)
+        self.assertIn('rel="canonical"', html)
+
+    def test_robots_and_sitemap(self):
+        r_robots = self.client.get(reverse('main:robots_txt'))
+        self.assertEqual(r_robots.status_code, 200)
+        self.assertIn('Sitemap: https://mizhnami.space/sitemap.xml', r_robots.content.decode())
+
+        r_sitemap = self.client.get(reverse('main:sitemap_xml'))
+        self.assertEqual(r_sitemap.status_code, 200)
+        self.assertIn('<loc>https://mizhnami.space/</loc>', r_sitemap.content.decode())
