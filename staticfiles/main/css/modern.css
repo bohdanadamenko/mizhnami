@@ -181,9 +181,9 @@ section[id] {
 .page-flow {
     display: flex;
     flex-direction: column;
-    gap: clamp(3.25rem, 6.5vw, 5.5rem);
-    padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
-    padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    gap: clamp(2.1rem, 4vw, 3.25rem);
+    padding-top: clamp(1rem, 2.2vw, 1.85rem);
+    padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
 }
 
 #bg-canvas {
@@ -1760,15 +1760,127 @@ header.scrolled .mobile-glass-drawer {
     color: #E2C4A8;
 }
 
+/* =========================================================
+   КОМПАКТНИЙ FAQ-АКОРДЕОН
+   ========================================================= */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.faq-item {
+    border-radius: 18px;
+    background: linear-gradient(142deg, rgba(255, 255, 255, 0.76) 0%, rgba(252, 248, 243, 0.6) 100%);
+    border: 1px solid rgba(196, 174, 152, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    overflow: hidden;
+    transition: border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.faq-item[open] {
+    border-color: rgba(196, 134, 128, 0.55);
+    background: linear-gradient(142deg, rgba(255, 250, 248, 0.9) 0%, rgba(251, 240, 236, 0.76) 100%);
+}
+
+.faq-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-950);
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.faq-summary::-webkit-details-marker { display: none; }
+
+.faq-plus {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(182, 158, 136, 0.45);
+    transition: transform 0.32s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--ink-900);
+    transform: translate(-50%, -50%);
+    transition: transform 0.32s var(--ease-spring), opacity 0.22s ease;
+}
+
+.faq-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-item[open] .faq-plus {
+    background: rgba(218, 124, 130, 0.14);
+    border-color: rgba(196, 110, 118, 0.48);
+}
+
+.faq-item[open] .faq-plus::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+}
+
+.faq-answer {
+    padding: 0 1.15rem 1rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-700);
+    animation: faqFadeIn 0.28s var(--ease-out-expo);
+}
+
+@keyframes faqFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .site-footer-bar {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 1rem;
-    padding: 2.25rem 0 3rem;
-    border-top: 1px solid rgba(168, 148, 128, 0.24);
+    gap: 0.65rem;
+    padding: 1.6rem 0 2.2rem;
+    border-top: none;
+}
+
+.site-footer-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(112, 148, 106, 0.78) 18%,
+        rgba(186, 134, 114, 0.88) 50%,
+        rgba(206, 118, 122, 0.82) 82%,
+        transparent 100%
+    );
+    box-shadow: 0 1px 8px rgba(196, 128, 122, 0.28);
 }
 
 /* =========================================================

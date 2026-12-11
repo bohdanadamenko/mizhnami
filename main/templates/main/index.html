@@ -30,7 +30,41 @@
     <link rel="shortcut icon" href="{% static 'main/img/favicon.ico' %}">
     <link rel="apple-touch-icon" href="{% static 'main/img/apple-touch-icon.png' %}" sizes="180x180">
     <link rel="stylesheet" href="{% static 'main/css/tailwind.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=62">
+    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=66">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ProfessionalService",
+                "name": "mizhnami — простір довіри",
+                "url": "https://mizhnami.space/",
+                "image": "https://mizhnami.space{% static 'main/img/og-cover.jpg' %}",
+                "description": "індивідуальний простір психологічної підтримки та тілесної усвідомленості онлайн та в Одесі.",
+                "areaServed": [
+                    { "@type": "City", "name": "Одеса" },
+                    { "@type": "Place", "name": "Онлайн" }
+                ],
+                "availableLanguage": ["uk", "ru"]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {% for item in faqs %}
+                    {
+                        "@type": "Question",
+                        "name": "{{ item.question|escapejs }}",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "{{ item.answer|escapejs }}"
+                        }
+                    }{% if not forloop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            }
+        ]
+    }
+    </script>
     {% if enable_analytics %}
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -116,7 +150,7 @@
                 <div style="--i:0">
                     <span class="eyebrow-pill">
                         <span class="eyebrow-dot animate-pulse"></span>
-                        індивідуальний простір психологічної підтримки
+                        простір психологічної підтримки
                     </span>
                 </div>
 
@@ -125,10 +159,10 @@
                 </h1>
 
                 <p style="--i:2" class="text-base md:text-lg text-lime-900/75 max-w-2xl leading-relaxed">
-                    допомагаю бути в контакті з собою: говорити з собою чесно, слухати тіло і знаходити внутрішню опору — без засудження, оцінок та поспіху.
+                    чесний контакт із собою, тілом і внутрішньою опорою — без засудження, оцінок та поспіху.
                 </p>
 
-                <div style="--i:3" class="flex flex-wrap items-center gap-3.5 pt-2">
+                <div style="--i:3" class="flex flex-wrap items-center gap-3 pt-1">
                     <button type="button" data-topic="перша ознайомча розмова" class="open-booking btn-primary btn-magnetic">
                         <span>почати нашу розмову</span>
                         <span class="btn-arrow-badge" aria-hidden="true">
@@ -144,24 +178,23 @@
 
                 <div style="--i:4" class="hero-meta-strip">
                     <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>онлайн та в <span class="preserve-case">Одесі</span></span></span>
-                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>зустрічі 60–75 хвилин</span></span>
-                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>повна конфіденційність</span></span>
+                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>60–75 хвилин</span></span>
+                    <span class="hero-meta-item"><span class="hero-meta-bullet"></span><span>конфіденційно</span></span>
                 </div>
             </div>
 
-            <aside class="hero-pillars-panel space-y-5">
+            <aside class="hero-pillars-panel space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="eyebrow-pill">
                         <span class="eyebrow-dot"></span>
                         три точки уваги
                     </span>
-                    <svg class="w-14 h-10 lotus-float text-lime-900" aria-hidden="true"><use href="#lotus-mark"/></svg>
+                    <svg class="w-12 h-9 lotus-float text-lime-900" aria-hidden="true"><use href="#lotus-mark"/></svg>
                 </div>
 
-                <div class="flex flex-col gap-3 stagger">
+                <div class="flex flex-col gap-2.5 stagger">
                     <div class="pillar-row">
                         <div class="icon-capsule">
-                            <!-- 01 про себе: тепле серце й чесний внутрішній контакт -->
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
                                 <path class="icon-duotone" d="M12 20.2s-7-4.4-7-9.5a4.2 4.2 0 0 1 7-3.1 4.2 4.2 0 0 1 7 3.1c0 5.1-7 9.5-7 9.5Z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.2s-7-4.4-7-9.5a4.2 4.2 0 0 1 7-3.1 4.2 4.2 0 0 1 7 3.1c0 5.1-7 9.5-7 9.5Z M12 11.4v2.6 M10.7 12.7h2.6"/>
@@ -172,13 +205,12 @@
                                 <h2 class="font-semibold text-lime-900">про себе</h2>
                                 <span class="card-index">01</span>
                             </div>
-                            <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">говорити з собою чесно, розуміти свої емоції та м’яко прибирати самокритику.</p>
+                            <p class="text-xs text-lime-900/75 mt-0.5 leading-relaxed">розуміти свої емоції та м’яко прибирати самокритику.</p>
                         </div>
                     </div>
 
                     <div class="pillar-row">
                         <div class="icon-capsule">
-                            <!-- 02 про своє тіло: м’які хвилі дихання та тілесного розслаблення -->
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
                                 <path class="icon-duotone" d="M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 9.2c2.2-2 4.8-2 7 0s4.8 2 7 0 M4 14.2c2.2-2 4.8-2 7 0s4.8 2 7 0 M6.5 19c1.6-1.4 3.5-1.4 5.5 0s3.9 1.4 5.5 0"/>
@@ -189,13 +221,12 @@
                                 <h2 class="font-semibold text-lime-900">про своє тіло</h2>
                                 <span class="card-index">02</span>
                             </div>
-                            <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">помічати тривогу й тілесні затиски, повертати стан безпеки через рух і дихання.</p>
+                            <p class="text-xs text-lime-900/75 mt-0.5 leading-relaxed">помічати затиски й повертати безпеку через рух і дихання.</p>
                         </div>
                     </div>
 
                     <div class="pillar-row">
                         <div class="icon-capsule">
-                            <!-- 03 про свої вибори: компас внутрішнього орієнтиру та свідомих кроків -->
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
                                 <path class="icon-duotone" d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/>
@@ -206,70 +237,49 @@
                                 <h2 class="font-semibold text-lime-900">про свої вибори</h2>
                                 <span class="card-index">03</span>
                             </div>
-                            <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">виходити з дитячої позиції, брати відповідальність і робити свідомі кроки.</p>
+                            <p class="text-xs text-lime-900/75 mt-0.5 leading-relaxed">виходити з дитячої позиції та робити свідомі кроки.</p>
                         </div>
                     </div>
                 </div>
             </aside>
         </section>
 
-        <!-- Тиха медитативна стрічка -->
-        <div class="mantra-ribbon" aria-hidden="true">
-            <div class="mantra-track">
-                <span class="mantra-item">контакт із тілом <span class="mantra-sep"></span></span>
-                <span class="mantra-item">чесність без самокритики <span class="mantra-sep"></span></span>
-                <span class="mantra-item">внутрішня опора <span class="mantra-sep"></span></span>
-                <span class="mantra-item">дихання й тиша <span class="mantra-sep"></span></span>
-                <span class="mantra-item">свідомі дорослі вибори <span class="mantra-sep"></span></span>
-                <span class="mantra-item">простір довіри <span class="mantra-sep"></span></span>
-                <!-- Дублікат для безшовного циклу -->
-                <span class="mantra-item">контакт із тілом <span class="mantra-sep"></span></span>
-                <span class="mantra-item">чесність без самокритики <span class="mantra-sep"></span></span>
-                <span class="mantra-item">внутрішня опора <span class="mantra-sep"></span></span>
-                <span class="mantra-item">дихання й тиша <span class="mantra-sep"></span></span>
-                <span class="mantra-item">свідомі дорослі вибори <span class="mantra-sep"></span></span>
-                <span class="mantra-item">простір довіри <span class="mantra-sep"></span></span>
-            </div>
-        </div>
-
         <!-- 2. Цілісність підходу -->
-        <section id="philosophy" class="space-y-6 reveal">
-            <div class="max-w-2xl space-y-3">
-                <span class="eyebrow-pill">
-                    <span class="eyebrow-dot"></span>
-                    01 цілісність підходу
-                </span>
-                <h2 class="section-heading">
-                    цілісність: тіло, почуття, думки
-                </h2>
-                <p class="text-lime-900/75 text-base leading-relaxed">
-                    тіло, почуття й думки мають бути зʼєднані — тоді з’являється відчуття живої опори. оберіть стан, який вам зараз ближчий:
-                </p>
-            </div>
-
-            <div class="flex justify-center">
-                <div id="state-tabs" class="segmented-tabs" role="tablist" aria-label="стани цілісності">
-                    <div id="tab-glider" class="segmented-glider" aria-hidden="true"></div>
-                    {% for s in states %}
-                    <button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-state="{{ s.key }}" id="tab-{{ s.key }}" class="state-tab{% if forloop.first %} active{% endif %}">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
-                            {% if s.icon_accent %}<path class="icon-duotone" d="{{ s.icon_accent }}"/>{% endif %}
-                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ s.icon_path }}"/>
-                        </svg>
-                        <span>{{ s.tab_label }}</span>
-                    </button>
-                    {% endfor %}
+        <section id="philosophy" class="space-y-5 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot"></span>
+                        01 цілісність підходу
+                    </span>
+                    <h2 class="section-heading">
+                        цілісність: тіло, почуття, думки
+                    </h2>
+                </div>
+                <div class="flex justify-center">
+                    <div id="state-tabs" class="segmented-tabs" role="tablist" aria-label="стани цілісності">
+                        <div id="tab-glider" class="segmented-glider" aria-hidden="true"></div>
+                        {% for s in states %}
+                        <button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-state="{{ s.key }}" id="tab-{{ s.key }}" class="state-tab{% if forloop.first %} active{% endif %}">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
+                                {% if s.icon_accent %}<path class="icon-duotone" d="{{ s.icon_accent }}"/>{% endif %}
+                                <path stroke-linecap="round" stroke-linejoin="round" d="{{ s.icon_path }}"/>
+                            </svg>
+                            <span>{{ s.tab_label }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
 
-            <div id="state-panel" role="tabpanel" aria-live="polite" class="state-showcase p-7 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div id="state-panel" role="tabpanel" aria-live="polite" class="state-showcase p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                 <div id="state-glass-sheen" class="state-glass-sheen" aria-hidden="true"></div>
                 <div class="md:col-span-8 state-slides-stack">
                     {% for s in states %}
-                    <div class="state-slide space-y-3.5{% if forloop.first %} is-active{% endif %}" data-state-slide="{{ s.key }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                        <div class="flex items-center gap-4">
-                            <div class="icon-capsule w-14 h-14 state-icon-anim">
-                                <svg width="28" height="28" viewBox="0 0 24 24" class="state-panel-icon" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+                    <div class="state-slide space-y-3{% if forloop.first %} is-active{% endif %}" data-state-slide="{{ s.key }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                        <div class="flex items-center gap-3.5">
+                            <div class="icon-capsule w-12 h-12 state-icon-anim">
+                                <svg width="26" height="26" viewBox="0 0 24 24" class="state-panel-icon" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
                                     {% if s.icon_accent %}<path class="icon-duotone" d="{{ s.icon_accent }}"/>{% endif %}
                                     <path stroke-linecap="round" stroke-linejoin="round" d="{{ s.icon_path }}"></path>
                                 </svg>
@@ -293,8 +303,8 @@
         </section>
 
         <!-- 3. Про мене та етичні межі -->
-        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
-            <div class="lg:col-span-7 bento-surface p-7 md:p-10 flex flex-col justify-between space-y-6">
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start reveal">
+            <div class="lg:col-span-7 bento-surface p-6 md:p-8 flex flex-col justify-between space-y-5">
                 <figure class="about-media-block">
                     <figcaption class="eyebrow-pill about-overlap-badge">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="color: var(--clay-700); flex-shrink: 0;" aria-hidden="true">
@@ -314,45 +324,41 @@
                     </div>
                 </figure>
 
-                <div class="space-y-4">
+                <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="eyebrow-pill">
                             <span class="eyebrow-dot"></span>
                             02 мій шлях і досвід
                         </span>
-                        <svg class="w-14 h-10 text-lime-900" aria-hidden="true"><use href="#lotus-mark"/></svg>
+                        <svg class="w-12 h-9 text-lime-900" aria-hidden="true"><use href="#lotus-mark"/></svg>
                     </div>
 
                     <h2 class="section-heading">
-                        від відчуття «дитини в тілі дорослої» — до свідомих виборів
+                        від «дитини в тілі дорослої» — до свідомих виборів
                     </h2>
 
                     <p class="text-lime-900/80 leading-relaxed text-sm md:text-base">
-                        сама я довго жила як дитина в тілі дорослої — коли здавалося, що справжні рішення ухвалює хтось інший, а життя просто трапляється зі мною. зараз я вчуся брати відповідальність і робити свідомі вибори, і цей живий досвід стає основою моєї роботи.
-                    </p>
-
-                    <p class="text-lime-900/80 leading-relaxed text-sm md:text-base">
-                        я маю освіту психолога та пройшла навчання з танцювально-рухової терапії. вже шість років я практикую йогу, обираю спостерігати за собою без оцінки, розуміти свої емоції, помічати тривогу і не критикувати себе. саме цим теплим контактом я ділюся на наших зустрічах.
+                        я сама пройшла шлях до дорослої відповідальності й живого контакту із собою. маю освіту психолога, навчання з танцювально-рухової терапії та 6 років практики йоги — і саме цим теплим, безоцінним простором ділюся на наших зустрічах.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-                    <div class="sub-card p-4">
-                        <span class="font-serif text-2xl font-medium text-lime-700">освіта</span>
-                        <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">дипломований психолог та танцювально-рухова терапія</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sub-card px-3.5 py-2.5 text-center">
+                        <span class="font-serif text-lg md:text-xl font-medium text-lime-700 block">психолог</span>
+                        <span class="text-xs text-lime-900/70">та рухова терапія</span>
                     </div>
-                    <div class="sub-card p-4">
-                        <span class="font-serif text-2xl font-medium text-lime-700">6 років</span>
-                        <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">регулярної практики йоги й тілесної усвідомленості</p>
+                    <div class="sub-card px-3.5 py-2.5 text-center">
+                        <span class="font-serif text-lg md:text-xl font-medium text-lime-700 block">6 років</span>
+                        <span class="text-xs text-lime-900/70">практики йоги</span>
                     </div>
-                    <div class="sub-card p-4">
-                        <span class="font-serif text-2xl font-medium text-lime-700">без оцінки</span>
-                        <p class="text-xs text-lime-900/75 mt-1 leading-relaxed">безпечний простір без критики, де можна бути справжньою</p>
+                    <div class="sub-card px-3.5 py-2.5 text-center">
+                        <span class="font-serif text-lg md:text-xl font-medium text-lime-700 block">без оцінки</span>
+                        <span class="text-xs text-lime-900/70">безпечний простір</span>
                     </div>
                 </div>
             </div>
 
-            <div class="lg:col-span-5 bento-surface ethics-panel ethics-sticky p-7 md:p-10 space-y-5">
+            <div class="lg:col-span-5 bento-surface ethics-panel ethics-sticky p-6 space-y-4">
                 <div class="flex items-center gap-3.5">
                     <div class="icon-capsule w-12 h-12 shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
@@ -366,43 +372,43 @@
                 <h3 class="font-serif text-3xl font-medium text-lime-900">чесні межі та безпека</h3>
 
                 <p class="text-lime-900/80 leading-relaxed text-sm md:text-base">
-                    я не психотерапевт і не замінюю медичну чи психіатричну допомогу. моя сфера — це психологічна підтримка, розвиток самоусвідомлення, контакт із тілом та опора у життєвих виборах.
+                    я не психотерапевт і не замінюю медичну допомогу. моя сфера — психологічна підтримка, тілесна усвідомленість та опора у виборах.
                 </p>
 
                 <div class="sub-card p-4 border-l-4 border-l-lime-600">
                     <p class="text-xs md:text-sm text-lime-900/85 leading-relaxed">
-                        якщо під час нашого спілкування ми побачимо, що вам потрібна підтримка медичного чи психотерапевтичного рівня — я чесно скажу про це і дбайливо допоможу знайти профільного фахівця.
+                        якщо знадобиться підтримка медичного чи психотерапевтичного рівня — я чесно скажу про це й допоможу знайти профільного фахівця.
                     </p>
                 </div>
 
                 <div class="sub-card p-4 flex items-center gap-3">
                     <span class="eyebrow-dot"></span>
-                    <span class="text-xs text-lime-900/80 font-medium">гарантія повної конфіденційності кожної нашої розмови</span>
+                    <span class="text-xs text-lime-900/80 font-medium">повна конфіденційність кожної нашої розмови</span>
                 </div>
             </div>
         </section>
 
         <!-- 4. Запити -->
-        <section id="requests" class="space-y-6 reveal">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div class="space-y-2.5">
+        <section id="requests" class="space-y-5 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div class="space-y-2">
                     <span class="eyebrow-pill">
                         <span class="eyebrow-dot"></span>
                         03 з чим ми працюємо
                     </span>
                     <h2 class="section-heading">теми для наших душевних розмов</h2>
                 </div>
-                <p class="text-sm text-lime-900/70 max-w-md leading-relaxed">
-                    оберіть картку, яка відгукується — форма запису відкриється одразу з обраною темою
+                <p class="text-xs md:text-sm text-lime-900/70 max-w-md leading-relaxed">
+                    натисніть на картку — форма відкриється одразу з обраною темою
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 stagger">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 stagger">
                 {% for topic in topics %}
-                <button type="button" data-topic="{{ topic.booking_topic }}" class="open-booking bento-surface bento-interactive p-6 text-left flex flex-col justify-between space-y-6">
-                    <div class="space-y-4">
-                        <div class="icon-capsule w-12 h-12">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
+                <button type="button" data-topic="{{ topic.booking_topic }}" class="open-booking bento-surface bento-interactive p-6 text-left flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="icon-capsule w-11 h-11">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true">
                                 {% if topic.icon_accent %}<path class="icon-duotone" d="{{ topic.icon_accent }}"/>{% endif %}
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ topic.icon_path }}"/>
                             </svg>
@@ -421,65 +427,88 @@
             </div>
         </section>
 
+        <!-- 4.5 Часті питання (компактний акордеон) -->
+        <section id="faq" class="bento-surface p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
+            <div class="lg:col-span-4 space-y-2">
+                <span class="eyebrow-pill">
+                    <span class="eyebrow-dot"></span>
+                    часті питання
+                </span>
+                <h2 class="section-heading">коротко про головне</h2>
+                <p class="text-xs md:text-sm text-lime-900/70 leading-relaxed">
+                    якщо залишилися питання — напишіть напряму в месенджер нижче
+                </p>
+            </div>
+            <div class="lg:col-span-8 faq-list">
+                {% for item in faqs %}
+                <details class="faq-item">
+                    <summary class="faq-summary">
+                        <span>{{ item.question }}</span>
+                        <span class="faq-plus" aria-hidden="true"></span>
+                    </summary>
+                    <p class="faq-answer">{{ item.answer }}</p>
+                </details>
+                {% endfor %}
+            </div>
+        </section>
+
         <!-- 5. Формат та запис (Глибокий темний Sanctuary) -->
-        <section id="format" class="sanctuary-dark p-7 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
-            <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-                <div class="space-y-3">
+        <section id="format" class="sanctuary-dark p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-2">
                     <span class="eyebrow-pill on-dark">
                         <span class="eyebrow-dot"></span>
                         04 формат зустрічей
                     </span>
                     <h2 class="section-heading">як проходять наші розмови</h2>
-                    <p class="sanctuary-muted text-sm md:text-base max-w-2xl leading-relaxed">
-                        зустрічаємося у спокійному темпі, де достатньо простору для тиші, дихання й щирої розмови про важливе.
+                    <p class="sanctuary-muted text-sm max-w-xl leading-relaxed">
+                        спокійний темп, простір для тиші, дихання й щирої розмови про важливе.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="dark-glass-tile p-6 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="dark-glass-tile px-5 py-4 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="dark-label">простір</span>
                             <span class="dark-icon-capsule" aria-hidden="true">
-                                <!-- Геолокація / світ: студія в Одесі або онлайн -->
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24">
                                     <path class="icon-duotone" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z M4.5 12h15 M12 4c2.2 2.2 3.3 5 3.3 8s-1.1 5.8-3.3 8c-2.2-2.2-3.3-5-3.3-8S9.8 6.2 12 4Z"/>
                                 </svg>
                             </span>
                         </div>
-                        <p class="font-serif text-2xl font-medium">у студії в <span class="preserve-case">Одесі</span> або онлайн</p>
-                        <p class="sanctuary-muted text-xs leading-relaxed">з будь-якого куточка світу у затишному місці, яке вам комфортне</p>
+                        <p class="font-serif text-xl md:text-2xl font-medium">в <span class="preserve-case">Одесі</span> або онлайн</p>
+                        <p class="sanctuary-muted text-xs leading-relaxed">у студії чи з будь-якого куточка світу</p>
                     </div>
-                    <div class="dark-glass-tile p-6 space-y-3">
+                    <div class="dark-glass-tile px-5 py-4 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="dark-label">тривалість</span>
                             <span class="dark-icon-capsule" aria-hidden="true">
-                                <!-- Спокійний час зустрічі -->
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24">
                                     <path class="icon-duotone" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z M12 8v4.2l2.8 1.8"/>
                                 </svg>
                             </span>
                         </div>
-                        <p class="font-serif text-2xl font-medium">60–75 хвилин</p>
-                        <p class="sanctuary-muted text-xs leading-relaxed">достатньо часу, щоб сповільнитися, почути себе й знайти опору в тілі</p>
+                        <p class="font-serif text-xl md:text-2xl font-medium">60–75 хвилин</p>
+                        <p class="sanctuary-muted text-xs leading-relaxed">без поспіху — щоб сповільнитися й почути себе</p>
                     </div>
                 </div>
             </div>
 
-            <div class="lg:col-span-5 dark-cta-card p-6 md:p-8 flex flex-col justify-between space-y-6">
-                <div class="space-y-3">
+            <div class="lg:col-span-5 dark-cta-card p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-2">
                     <span class="eyebrow-pill on-dark">
                         <span class="eyebrow-dot animate-pulse"></span>
                         перший крок
                     </span>
                     <h3 class="font-serif text-2xl md:text-3xl font-medium">готові до чесності з собою?</h3>
                     <p class="sanctuary-muted text-xs md:text-sm leading-relaxed">
-                        залиште коротку заявку на сайті або напишіть напряму в месенджер — ми оберемо зручний день та час для знайомства.
+                        залиште заявку або напишіть у месенджер — оберемо зручний час для знайомства.
                     </p>
                 </div>
 
-                <div class="space-y-4">
+                <div class="space-y-3.5">
                     <button type="button" data-topic="запис на індивідуальну консультацію" class="open-booking btn-light btn-magnetic w-full">
                         <span>консультація</span>
                         <span class="btn-arrow-badge" aria-hidden="true">
@@ -512,10 +541,9 @@
 
     <footer class="relative z-10 site-shell">
         <div class="site-footer-bar">
-            <div class="flex flex-col items-center text-center gap-2.5 text-lime-900">
-                <svg class="w-14 h-10 shrink-0" aria-hidden="true"><use href="#lotus-mark"/></svg>
-                <p class="font-serif text-lg font-medium text-lime-900">тут можна почути себе, відчути тіло і довіритися своїм виборам</p>
-                <p class="text-xs text-lime-900/65">психологічна підтримка • тілесна усвідомленість • опора</p>
+            <div class="flex items-center justify-center gap-2.5 text-lime-900">
+                <svg class="w-12 h-9 shrink-0" aria-hidden="true"><use href="#lotus-mark"/></svg>
+                <span class="font-serif text-base font-medium text-lime-900">mizhnami — простір довіри</span>
             </div>
             <p class="text-xs text-lime-900/60 text-center">© 2026 mizhnami. бережно та конфіденційно.</p>
         </div>
@@ -541,7 +569,12 @@
 
                 <form id="booking-form" method="post" action="{% url 'main:booking' %}" novalidate class="space-y-3">
                     {% csrf_token %}
-                    <div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+                    <input type="hidden" name="form_token" value="{{ form_token }}">
+                    <input type="hidden" id="booking-js-ok" name="js_ok" value="">
+                    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+                        <label for="booking-website">website</label>
+                        <input id="booking-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="modal-fields-row">
                         <div>
                             <label for="booking-name" class="block text-xs font-semibold text-lime-900/80 mb-1.5">як до вас звертатися?</label>
@@ -610,6 +643,11 @@
     {{ states|json_script:"states-data" }}
     <script>
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const trackEvent = (name, props = {}) => {
+            if (typeof window.va === 'function') {
+                window.va('event', { name, ...props });
+            }
+        };
 
         // ---- стани цілісності + плавний рухомий сегмент ----
         const statesData = Object.fromEntries(
@@ -769,6 +807,7 @@
         const formBox = document.getElementById('booking-form-container');
         const successBox = document.getElementById('booking-success');
         const form = document.getElementById('booking-form');
+        const jsOkInput = document.getElementById('booking-js-ok');
         const submitLabel = document.getElementById('booking-submit-label');
         const nameInput = document.getElementById('booking-name');
         const contactInput = document.getElementById('booking-contact');
@@ -870,6 +909,7 @@
         function openBookingModal(topic = '') {
             lastFocus = document.activeElement;
             clearAllValidation();
+            if (jsOkInput) jsOkInput.value = '1';
             formBox.classList.remove('hidden');
             successBox.classList.add('hidden');
             topicInput.value = topic;
@@ -906,7 +946,18 @@
         }
         document.addEventListener('click', e => {
             const t = e.target.closest('.open-booking');
-            if (t) openBookingModal(t.dataset.topic || '');
+            if (t) {
+                const topic = t.dataset.topic || '';
+                trackEvent('open_booking', { topic: topic || 'general' });
+                openBookingModal(topic);
+                return;
+            }
+            const messenger = e.target.closest('.messenger-pill');
+            if (messenger) {
+                const href = messenger.getAttribute('href') || '';
+                const placement = messenger.closest('#booking-modal') ? 'modal' : 'footer';
+                trackEvent(href.includes('wa.me') ? 'click_whatsapp' : 'click_telegram', { placement });
+            }
         });
         document.getElementById('modal-close').addEventListener('click', closeBookingModal);
         document.getElementById('success-close').addEventListener('click', closeBookingModal);
@@ -958,6 +1009,7 @@
 
                 form.reset();
                 clearAllValidation();
+                trackEvent('booking_sent');
                 formBox.classList.add('hidden');
                 successBox.classList.remove('hidden');
                 showToast({

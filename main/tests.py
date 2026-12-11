@@ -1,9 +1,11 @@
+import time
 from unittest import mock
 
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 
 from . import content
+from .forms import make_form_token
 
 
 @override_settings(SECURE_SSL_REDIRECT=False)
@@ -11,23 +13,38 @@ class BookingTests(SimpleTestCase):
     def setUp(self):
         self.url = reverse('main:booking')
 
+    def _valid_meta(self, age_seconds=5):
+        return {
+            'js_ok': '1',
+            'form_token': make_form_token(now=int(time.time()) - age_seconds),
+        }
+
     def test_index_ok(self):
         self.assertEqual(self.client.get(reverse('main:index')).status_code, 200)
 
     @mock.patch('main.views.notify_booking', return_value=True)
     def test_valid_booking_sent(self, notify):
-        r = self.client.post(self.url, {'name': 'Анна', 'contact': '@anna', 'topic': 'тривога'})
+        r = self.client.post(self.url, {**self._valid_meta(), 'name': 'Анна', 'contact': '@anna', 'topic': 'тривога'})
         self.assertEqual(r.status_code, 200)
         notify.assert_called_once_with('Анна', '@anna', 'тривога')
 
+    @mock.patch('main.views.notify_booking', return_value=True)
+    def test_valid_booking_with_tme_link_in_contact_allowed(self, notify):
+        r = self.client.post(
+            self.url,
+            {**self._valid_meta(), 'name': 'Анна', 'contact': 'https://t.me/anna', 'topic': 'хочу на консультацію'},
+        )
+        self.assertEqual(r.status_code, 200)
+        notify.assert_called_once_with('Анна', 'https://t.me/anna', 'хочу на консультацію')
+
     @mock.patch('main.views.notify_booking', return_value=False)
     def test_delivery_failure_reported(self, notify):
-        r = self.client.post(self.url, {'name': 'Анна', 'contact': '@anna'})
+        r = self.client.post(self.url, {**self._valid_meta(), 'name': 'Анна', 'contact': '@anna'})
         self.assertEqual(r.status_code, 502)
 
     @mock.patch('main.views.notify_booking')
     def test_missing_fields_rejected(self, notify):
-        r = self.client.post(self.url, {'name': '', 'contact': ''})
+        r = self.client.post(self.url, {**self._valid_meta(), 'name': '', 'contact': ''})
         self.assertEqual(r.status_code, 400)
         errors = r.json()['errors']
         self.assertIn('звертатися', errors['name'][0])
@@ -36,7 +53,37 @@ class BookingTests(SimpleTestCase):
 
     @mock.patch('main.views.notify_booking')
     def test_honeypot_not_sent(self, notify):
-        r = self.client.post(self.url, {'name': 'Бот', 'contact': 'x', 'website': 'http://spam'})
+        r = self.client.post(self.url, {**self._valid_meta(), 'name': 'Бот', 'contact': 'x', 'website': 'http://spam'})
+        self.assertEqual(r.status_code, 200)
+        notify.assert_not_called()
+
+    @mock.patch('main.views.notify_booking')
+    def test_seo_spam_silently_blocked(self, notify):
+        r = self.client.post(
+            self.url,
+            {
+                **self._valid_meta(),
+                'name': 'Theodore Wilding',
+                'contact': '9057445049',
+                'topic': "Hey\nFeature mizhnami.space in Google's Search Index! Include mizhnami.space today: indexdomain.pro",
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {'ok': True})
+        notify.assert_not_called()
+
+    @mock.patch('main.views.notify_booking')
+    def test_instant_bot_submission_blocked(self, notify):
+        r = self.client.post(self.url, {**self._valid_meta(age_seconds=0), 'name': 'Бот', 'contact': '12345'})
+        self.assertEqual(r.status_code, 200)
+        notify.assert_not_called()
+
+    @mock.patch('main.views.notify_booking')
+    def test_missing_js_flag_blocked(self, notify):
+        r = self.client.post(
+            self.url,
+            {'form_token': make_form_token(now=int(time.time()) - 10), 'name': 'Бот', 'contact': '12345'},
+        )
         self.assertEqual(r.status_code, 200)
         notify.assert_not_called()
 
@@ -45,7 +92,7 @@ class BookingTests(SimpleTestCase):
 
     @override_settings(DEBUG=False, TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='')
     def test_no_telegram_in_production_fails(self):
-        r = self.client.post(self.url, {'name': 'Анна', 'contact': '@anna'})
+        r = self.client.post(self.url, {**self._valid_meta(), 'name': 'Анна', 'contact': '@anna'})
         self.assertEqual(r.status_code, 502)
 
 
@@ -119,8 +166,21 @@ class ContentTests(SimpleTestCase):
         html = self.client.get(reverse('main:index')).content.decode()
         for t in content.get_topics():
             self.assertIn(t['title'], html)
+        for faq in content.get_faqs():
+            self.assertIn(faq['question'], html)
         self.assertIn('og-cover.jpg', html)
         self.assertIn('rel="canonical"', html)
+        self.assertIn('application/ld+json', html)
+        self.assertIn('FAQPage', html)
+
+    def test_messenger_greeting_helper(self):
+        from .views import _with_greeting
+        wa = _with_greeting('https://wa.me/380991112233')
+        self.assertIn('?text=', wa)
+        tg_user = _with_greeting('https://t.me/sophia_space')
+        self.assertIn('?text=', tg_user)
+        tg_bot = _with_greeting('https://t.me/prostir_mizhnami_bot')
+        self.assertEqual(tg_bot, 'https://t.me/prostir_mizhnami_bot')
 
     def test_robots_and_sitemap(self):
         r_robots = self.client.get(reverse('main:robots_txt'))
