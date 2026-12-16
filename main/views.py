@@ -74,6 +74,11 @@ def booking_create(request):
 
 
 @require_GET
+def privacy_policy(request):
+    return render(request, 'main/privacy.html')
+
+
+@require_GET
 def robots_txt(request):
     body = (
         'User-agent: *\n'
@@ -93,6 +98,11 @@ def sitemap_xml(request):
         '    <loc>https://mizhnami.space/</loc>\n'
         '    <changefreq>weekly</changefreq>\n'
         '    <priority>1.0</priority>\n'
+        '  </url>\n'
+        '  <url>\n'
+        '    <loc>https://mizhnami.space/privacy/</loc>\n'
+        '    <changefreq>yearly</changefreq>\n'
+        '    <priority>0.3</priority>\n'
         '  </url>\n'
         '</urlset>\n'
     )

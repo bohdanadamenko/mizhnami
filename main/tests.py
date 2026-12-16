@@ -190,3 +190,9 @@ class ContentTests(SimpleTestCase):
         r_sitemap = self.client.get(reverse('main:sitemap_xml'))
         self.assertEqual(r_sitemap.status_code, 200)
         self.assertIn('<loc>https://mizhnami.space/</loc>', r_sitemap.content.decode())
+        self.assertIn('<loc>https://mizhnami.space/privacy/</loc>', r_sitemap.content.decode())
+
+    def test_privacy_page_ok(self):
+        r = self.client.get(reverse('main:privacy'))
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('політика конфіденційності', r.content.decode())

@@ -30,7 +30,7 @@
     <link rel="shortcut icon" href="{% static 'main/img/favicon.ico' %}">
     <link rel="apple-touch-icon" href="{% static 'main/img/apple-touch-icon.png' %}" sizes="180x180">
     <link rel="stylesheet" href="{% static 'main/css/tailwind.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=66">
+    <link rel="stylesheet" href="{% static 'main/css/modern.css' %}?v=67">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -171,9 +171,10 @@
                             </svg>
                         </span>
                     </button>
-                    <a href="#philosophy" class="btn-secondary">
-                        дізнатися про підхід
-                    </a>
+                    <button type="button" id="open-breath-btn" class="btn-breath-pill">
+                        <span class="eyebrow-dot animate-pulse"></span>
+                        <span>пауза дихання • 1 хв</span>
+                    </button>
                 </div>
 
                 <div style="--i:4" class="hero-meta-strip">
@@ -545,9 +546,41 @@
                 <svg class="w-12 h-9 shrink-0" aria-hidden="true"><use href="#lotus-mark"/></svg>
                 <span class="font-serif text-base font-medium text-lime-900">mizhnami — простір довіри</span>
             </div>
-            <p class="text-xs text-lime-900/60 text-center">© 2026 mizhnami. бережно та конфіденційно.</p>
+            <p class="text-xs text-lime-900/60 text-center">
+                © 2026 mizhnami. бережно та конфіденційно. ·
+                <a href="{% url 'main:privacy' %}" class="underline hover:text-lime-900">політика конфіденційності</a>
+            </p>
         </div>
     </footer>
+
+    <!-- Інтерактивна вправа дихання 4–2–6 -->
+    <div id="breath-modal" role="dialog" aria-modal="true" aria-labelledby="breath-title" class="fixed inset-0 hidden items-center justify-center p-4">
+        <div id="breath-backdrop" class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-glass-sheet breath-sheet space-y-4">
+            <button type="button" id="breath-close" aria-label="закрити" class="modal-close-btn">✕</button>
+            <div class="space-y-1.5">
+                <span class="eyebrow-pill" style="padding: 0.24rem 0.72rem; font-size: 0.68rem;">
+                    <span class="eyebrow-dot"></span>
+                    тілесна пауза • 4–2–6
+                </span>
+                <h3 id="breath-title" class="font-serif text-2xl font-medium text-lime-900">хвилина спокою для тіла</h3>
+                <p id="breath-hint" class="text-xs text-lime-900/75">відчуйте опору під ногами й рухайтеся за ритмом кола</p>
+            </div>
+
+            <div id="breath-stage" class="breath-stage" aria-live="polite">
+                <div class="breath-halo" aria-hidden="true"></div>
+                <div class="breath-orb">
+                    <span id="breath-count" class="breath-count">4–2–6</span>
+                    <span id="breath-phase" class="breath-phase-label">готові?</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 pt-1">
+                <button type="button" id="breath-toggle" class="btn-primary btn-primary-sm">почати дихання</button>
+                <button type="button" id="breath-to-booking" class="btn-secondary" style="padding: 0.56rem 1.1rem; font-size: 0.8rem;">записатися</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Модальне вікно запису -->
     <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
@@ -595,7 +628,7 @@
                     <div>
                         <label id="consent-row" class="consent-row text-xs text-lime-900/75 leading-relaxed cursor-pointer">
                             <input id="booking-consent" type="checkbox" required class="custom-checkbox">
-                            <span>погоджуюся на обробку моїх контактних даних лише для зв’язку зі мною. все залишається конфіденційним.</span>
+                            <span>погоджуюся на <a href="{% url 'main:privacy' %}" target="_blank" rel="noopener noreferrer" class="underline text-lime-900">обробку моїх контактних даних</a> лише для зв’язку зі мною. все залишається конфіденційним.</span>
                         </label>
                         <div class="field-hint-popup hidden" data-error-for="consent"><span class="field-hint-dot"></span><span class="field-hint-text"></span></div>
                     </div>
@@ -962,7 +995,103 @@
         document.getElementById('modal-close').addEventListener('click', closeBookingModal);
         document.getElementById('success-close').addEventListener('click', closeBookingModal);
         modal.addEventListener('click', e => { if (e.target === modal || e.target.id === 'modal-backdrop') closeBookingModal(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeBookingModal(); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeBookingModal();
+            if (e.key === 'Escape' && breathModal && breathModal.classList.contains('open')) closeBreathModal();
+        });
+
+        // ---- інтерактивна вправа дихання 4–2–6 ----
+        const breathModal = document.getElementById('breath-modal');
+        const breathStage = document.getElementById('breath-stage');
+        const breathCount = document.getElementById('breath-count');
+        const breathPhase = document.getElementById('breath-phase');
+        const breathHint = document.getElementById('breath-hint');
+        const breathToggle = document.getElementById('breath-toggle');
+        const BREATH_PHASES = [
+            { cls: 'phase-inhale', label: 'вдих', hint: 'повільно й м’яко наповнюйте легені...', sec: 4 },
+            { cls: 'phase-hold', label: 'пауза', hint: 'спокійна тиша на вершині вдиху...', sec: 2 },
+            { cls: 'phase-exhale', label: 'видих', hint: 'відпускайте напругу з довгим видихом...', sec: 6 }
+        ];
+        let breathTimer = null;
+        let breathRunning = false;
+        let breathPhaseIdx = 0;
+        let breathSecLeft = 0;
+        let breathCycles = 0;
+
+        function stopBreathing(done = false) {
+            clearInterval(breathTimer);
+            breathTimer = null;
+            breathRunning = false;
+            if (breathStage) breathStage.classList.remove('phase-inhale', 'phase-hold', 'phase-exhale');
+            if (breathToggle) breathToggle.textContent = done ? 'повторити ще хвилину' : 'почати дихання';
+            if (done) {
+                if (breathCount) breathCount.textContent = '✓';
+                if (breathPhase) breathPhase.textContent = 'спокій';
+                if (breathHint) breathHint.textContent = 'чудово. помітьте, як стало трохи тихіше в тілі.';
+            } else {
+                if (breathCount) breathCount.textContent = '4–2–6';
+                if (breathPhase) breathPhase.textContent = 'готові?';
+                if (breathHint) breathHint.textContent = 'відчуйте опору під ногами й рухайтеся за ритмом кола';
+            }
+        }
+
+        function applyBreathPhase() {
+            const p = BREATH_PHASES[breathPhaseIdx];
+            breathSecLeft = p.sec;
+            breathStage.classList.remove('phase-inhale', 'phase-hold', 'phase-exhale');
+            void breathStage.offsetWidth;
+            breathStage.classList.add(p.cls);
+            breathPhase.textContent = p.label;
+            breathHint.textContent = p.hint;
+            breathCount.textContent = String(breathSecLeft);
+        }
+
+        function startBreathing() {
+            stopBreathing(false);
+            breathRunning = true;
+            breathPhaseIdx = 0;
+            breathCycles = 0;
+            if (breathToggle) breathToggle.textContent = 'зупинити';
+            trackEvent('start_breathing');
+            applyBreathPhase();
+            breathTimer = setInterval(() => {
+                breathSecLeft -= 1;
+                if (breathSecLeft > 0) {
+                    breathCount.textContent = String(breathSecLeft);
+                    return;
+                }
+                breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
+                if (breathPhaseIdx === 0) {
+                    breathCycles += 1;
+                    if (breathCycles >= 5) {
+                        stopBreathing(true);
+                        return;
+                    }
+                }
+                applyBreathPhase();
+            }, 1000);
+        }
+
+        function openBreathModal() {
+            if (!breathModal) return;
+            stopBreathing(false);
+            breathModal.classList.add('open');
+            startBreathing();
+        }
+        function closeBreathModal() {
+            if (!breathModal) return;
+            stopBreathing(false);
+            breathModal.classList.remove('open');
+        }
+        document.getElementById('open-breath-btn')?.addEventListener('click', openBreathModal);
+        document.getElementById('breath-close')?.addEventListener('click', closeBreathModal);
+        document.getElementById('breath-backdrop')?.addEventListener('click', closeBreathModal);
+        breathToggle?.addEventListener('click', () => (breathRunning ? stopBreathing(false) : startBreathing()));
+        document.getElementById('breath-to-booking')?.addEventListener('click', () => {
+            closeBreathModal();
+            trackEvent('open_booking', { topic: 'після дихальної паузи' });
+            openBookingModal('перша ознайомча розмова');
+        });
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
